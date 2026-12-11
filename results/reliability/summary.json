@@ -1,0 +1,88 @@
+{
+  "bootstrap_resamples": 2000,
+  "runs_analysed": 97,
+  "test_ci_halfwidth_macro_median": 0.00331600264549603,
+  "test_ci_halfwidth_macro_range": [
+    0.0004501866927724765,
+    0.04401465570595814
+  ],
+  "pooled_paired": {
+    "E5: FedGuard + DP vs AutoGM + DP (macro-F1)": {
+      "n_pairs": 12,
+      "mean_diff": 0.00019332738703595662,
+      "sd_diff": 0.0070060763050879896,
+      "ci_lo": -0.004258121124342403,
+      "ci_hi": 0.0046447758984143155,
+      "min": -0.018001409167725857,
+      "max": 0.010534974000340647,
+      "p_paired_t": 0.9255659773654151,
+      "p_wilcoxon_exact": 0.7646484375,
+      "fedguard_better": 5
+    },
+    "E5: FedGuard + DP vs DP-FedAvg (macro-F1)": {
+      "n_pairs": 12,
+      "mean_diff": -0.0019534919166648754,
+      "sd_diff": 0.045846729412510556,
+      "ci_lo": -0.03108311404862415,
+      "ci_hi": 0.0271761302152944,
+      "min": -0.06009689022201048,
+      "max": 0.0815105354147132,
+      "p_paired_t": 0.8853271786288694,
+      "p_wilcoxon_exact": 0.67724609375,
+      "fedguard_better": 4
+    },
+    "mixed: FedGuard + DP vs AutoGM + DP (macro-F1)": {
+      "n_pairs": 6,
+      "mean_diff": -0.00019158328976993008,
+      "sd_diff": 0.017977238530737735,
+      "ci_lo": -0.019057538110837432,
+      "ci_hi": 0.018674371531297574,
+      "min": -0.017353618514568042,
+      "max": 0.03243501036836155,
+      "p_paired_t": 0.9801840480120239,
+      "p_wilcoxon_exact": 0.6875,
+      "fedguard_better": 2
+    },
+    "mixed: FedGuard + DP vs DP-FedAvg (macro-F1)": {
+      "n_pairs": 6,
+      "mean_diff": -0.005364744851361176,
+      "sd_diff": 0.04258689560818937,
+      "ci_lo": -0.05005695089512488,
+      "ci_hi": 0.03932746119240253,
+      "min": -0.07083317366454811,
+      "max": 0.05994159635854285,
+      "p_paired_t": 0.7700936170196991,
+      "p_wilcoxon_exact": 0.6875,
+      "fedguard_better": 3
+    }
+  },
+  "e0": {
+    "init": {
+      "pairs": 75,
+      "ratio_mean": 1.0042323199999998,
+      "ratio_sd": 0.004931710659735774,
+      "ci_lo": 1.003097636426951,
+      "ci_hi": 1.0053670035730486,
+      "min": 0.994237,
+      "max": 1.01448,
+      "cos_mean": -0.005063759201333332
+    },
+    "warm": {
+      "pairs": 75,
+      "ratio_mean": 0.99966672,
+      "ratio_sd": 0.004415177491948132,
+      "ci_lo": 0.9986508799157245,
+      "ci_hi": 1.0006825600842755,
+      "min": 0.992893,
+      "max": 1.00756,
+      "cos_mean": -0.002383093446666667
+    }
+  },
+  "determinism": {
+    "same_gpu_repeat_pairs": 36,
+    "same_gpu_max_abs_diff": 0.0,
+    "cross_gpu_pairs": 1,
+    "cross_gpu_abs_diff": 0.0034,
+    "source": "Findings F53"
+  }
+}
