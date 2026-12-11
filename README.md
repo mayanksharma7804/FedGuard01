@@ -74,7 +74,18 @@ T4s is bit-identical, and on a T4 vs the laptop's RTX 3050 it differs by 0.0034 
 
 ## Setup (Windows, no Linux needed)
 
-Keep the repo in a path **without spaces** (e.g. `D:\Final_Project`).
+Keep the repo in a **short** path **without spaces** (e.g. `D:\FedGuard`). Some run records in `results/runs`
+have paths up to 148 characters, and Windows limits a full path to 260, so the folder you clone into must stay under
+about 110 characters. If `git clone` reports "Filename too long", clone again with long paths switched on:
+
+```powershell
+git clone -c core.longpaths=true https://github.com/mayanksharma7804/FedGuard01.git D:\FedGuard
+```
+
+The run records and the recorded Flower demo (`results/demo_*`) are in the repo, so the demo page's Results and
+Replay views work straight after setup. Training and the live demo also need `data\processed\nf_unsw.npz`, which is
+not in the repo: copy it from a teammate, or put the NF-UNSW-NB15-v2 CSV at
+`data\raw\NF-UNSW-NB15-v2\data\NF-UNSW-NB15-v2.csv` and run `python scripts\prepare_data.py`.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\windows\setup_windows.ps1
