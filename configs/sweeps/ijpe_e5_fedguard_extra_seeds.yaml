@@ -1,0 +1,7 @@
+# IJPE revision (F59): seeds 45 and 46 for FedGuard (frozen settings, F50) on the E5 grid (as e5_fedguard.yaml).
+base: configs/k10_base.yaml
+include: [configs/fedguard_frozen.yaml]
+grid:
+  seed: [45, 46]
+  attack: [{type: none, fraction: 0.0}, {type: label_flip, fraction: 0.3}, {type: sign_flip, fraction: 0.3},
+           {type: gaussian, fraction: 0.3}]

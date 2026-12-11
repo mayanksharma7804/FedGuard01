@@ -145,7 +145,88 @@ def too_clean(dist, r, d_params, z_score=6.0):
     return np.asarray(dist) < (np.asarray(r) - z_score * spread)
 
 
-AGGREGATORS = {"fedavg": fedavg, "autogm": autogm, "fedguard": fedguard}
+# ---------------------------------------------------------------------------------------------------------------
+# Classical robust baselines (IJPE revision, Findings F59). None of them uses the declared noise r.
+# For the coordinate-wise rules (median, trimmed mean) there is no per-client weight, so the logged "weight" of a
+# client is its INFLUENCE SHARE: the fraction of coordinates in which its value enters the aggregate, divided by
+# the number of values that enter each coordinate. Shares sum to 1, so HRR (share < 0.5/K) and the attackers'
+# weight share are computed exactly as for the weight-based rules.
+# ---------------------------------------------------------------------------------------------------------------
+def multikrum(X, n=None, r=None, params=None):
+    """Multi-Krum (Blanchard et al. 2017, ref [11]): score each client by the summed squared distance to its
+    K - f - 2 nearest neighbours, keep the m clients with the lowest scores (default m = K - f) and average them.
+    f = number of Byzantine clients the server assumes (set to the true attacker count, which favours Krum)."""
+    p = params or {}
+    X = np.asarray(X, dtype=np.float64)
+    K = len(X)
+    f = int(p.get("f", 3))
+    m = int(p.get("m", K - f))
+    if not (0 <= f and K - f - 2 >= 1 and 1 <= m <= K):
+        raise ValueError(f"multikrum needs K - f - 2 >= 1 and 1 <= m <= K (K={K}, f={f}, m={m})")
+    sq = np.sum(X * X, axis=1)
+    d2 = np.maximum(sq[:, None] + sq[None, :] - 2.0 * X @ X.T, 0.0)     # squared pairwise distances
+    nb = K - f - 2
+    scores = np.array([np.sort(np.delete(d2[i], i))[:nb].sum() for i in range(K)])
+    chosen = np.argsort(scores, kind="stable")[:m]
+    w = np.zeros(K)
+    w[chosen] = 1.0 / m
+    return w @ X, w, {"krum_score": scores}
+
+
+def _coordinate_shares(ranks, keep_lo, keep_hi, K):
+    """Influence share of every client for a coordinate-wise rule that keeps ranks keep_lo..keep_hi-1."""
+    kept = (ranks >= keep_lo) & (ranks < keep_hi)
+    return kept.sum(axis=1) / (kept.shape[1] * (keep_hi - keep_lo))
+
+
+def coord_median(X, n=None, r=None, params=None):
+    """Coordinate-wise median (Yin et al. 2018, ref [12]). For even K the two middle values are averaged."""
+    X = np.asarray(X, dtype=np.float64)
+    K = len(X)
+    z = np.median(X, axis=0)
+    ranks = np.argsort(np.argsort(X, axis=0, kind="stable"), axis=0, kind="stable")
+    lo, hi = ((K - 1) // 2, (K - 1) // 2 + 1) if K % 2 else (K // 2 - 1, K // 2 + 1)
+    return z, _coordinate_shares(ranks, lo, hi, K), {}
+
+
+def trimmed_mean(X, n=None, r=None, params=None):
+    """Coordinate-wise trimmed mean (Yin et al. 2018, ref [12]): per coordinate drop the b = floor(beta*K)
+    largest and b smallest values and average the rest (beta = 0.3 removes 3 + 3 of 10 clients)."""
+    p = params or {}
+    X = np.asarray(X, dtype=np.float64)
+    K = len(X)
+    b = int(np.floor(float(p.get("beta", 0.3)) * K))
+    if K - 2 * b < 1:
+        raise ValueError(f"trimmed_mean: beta={p.get('beta')} trims every client (K={K})")
+    order = np.sort(X, axis=0)
+    z = order[b:K - b].mean(axis=0)
+    ranks = np.argsort(np.argsort(X, axis=0, kind="stable"), axis=0, kind="stable")
+    return z, _coordinate_shares(ranks, b, K - b, K), {}
+
+
+def fltrust(X, n=None, r=None, params=None):
+    """FLTrust (Cao et al. 2021, ref [14]). The server trains the current global model on a small clean root
+    dataset; its update g0 (params['g0'], supplied by the engine every round) is the trusted direction.
+    trust_k = ReLU(cos(x_k, g0)); every update is rescaled to the length of g0; aggregate = trust-weighted mean.
+    If no client has a positive cosine the round's aggregate is zero (the global model is not changed)."""
+    p = params or {}
+    if "g0" not in p:
+        raise ValueError("fltrust needs the server's root update params['g0'] (set by the engine each round)")
+    X = np.asarray(X, dtype=np.float64)
+    g0 = np.asarray(p["g0"], dtype=np.float64)
+    g0n = float(np.linalg.norm(g0))
+    norms = np.linalg.norm(X, axis=1)
+    cos = (X @ g0) / np.maximum(norms * g0n, 1e-12)
+    ts = np.maximum(cos, 0.0)
+    if ts.sum() <= 0.0:
+        return np.zeros(X.shape[1]), np.zeros(len(X)), {"cos": cos}
+    scaled = X * (g0n / np.maximum(norms, 1e-12))[:, None]
+    w = ts / ts.sum()
+    return w @ scaled, w, {"cos": cos}
+
+
+AGGREGATORS = {"fedavg": fedavg, "autogm": autogm, "fedguard": fedguard, "multikrum": multikrum,
+               "median": coord_median, "trimmedmean": trimmed_mean, "fltrust": fltrust}
 
 
 def get_aggregator(name):

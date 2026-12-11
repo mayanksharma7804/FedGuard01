@@ -1,0 +1,34 @@
+# PREPARED BUT NOT RUN (team decision, 3 Dec 2026; Findings F59). Not the active queue: QUEUE.txt is.
+# To run it on Kaggle: set SWEEPS in the notebook to these files (comma-separated), or copy them into QUEUE.txt.
+#
+# IJPE revision batch (Findings F59, Dec 2026): stronger baselines (Multi-Krum, coordinate median, trimmed mean,
+# FLTrust) on the main attack table and under mixed privacy with 5 seeds; seeds 45-46 for the existing methods;
+# a third seed (44) for the E4 conflict grid. Most important first.
+configs/sweeps/ijpe_e5_baselines.yaml
+configs/sweeps/ijpe_mixed_baselines.yaml
+configs/sweeps/ijpe_e5_extra_seeds.yaml
+configs/sweeps/ijpe_e5_autogm_extra_seeds.yaml
+configs/sweeps/ijpe_e5_fedguard_extra_seeds.yaml
+configs/sweeps/ijpe_mixed_extra_seeds.yaml
+configs/sweeps/ijpe_mixed_fedguard_extra_seeds.yaml
+configs/sweeps/ijpe_e4_seed44_autogm.yaml
+configs/sweeps/ijpe_e4_seed44_fedguard.yaml
+#
+# Finished main campaign (queue fd9b7f16, 144/144 runs, Nov 2026) - kept for the record, all in done_runs.txt:
+# configs/sweeps/p7_fedguard_tune.yaml
+# configs/sweeps/p6_autogm.yaml
+# configs/sweeps/p6_autogm_nodp.yaml
+# configs/sweeps/mixed_eps_baselines.yaml
+# configs/sweeps/e4_conflict_autogm.yaml
+# configs/sweeps/e5_fedguard.yaml
+# configs/sweeps/mixed_eps_fedguard.yaml
+# configs/sweeps/e4_conflict_fedguard.yaml
+# configs/sweeps/e6_ablation_mode.yaml
+# configs/sweeps/e6_ablation_noise_tol_z.yaml
+# configs/sweeps/e6_ablation_s_floor.yaml
+# configs/sweeps/e6_ablation_lam_scale.yaml
+# configs/sweeps/e6_ablation_use_r_eff.yaml
+# configs/sweeps/e7_stress_fedguard.yaml
+# configs/sweeps/e7_stress_eps_fedguard.yaml
+# configs/sweeps/e7_stress_baselines.yaml
+# configs/sweeps/e7_stress_eps_baselines.yaml

@@ -1,0 +1,9 @@
+# IJPE revision (F59): a third seed (44) for the E4 conflict grid, AutoGM (same grid as e4_conflict_autogm.yaml).
+# Seed-44 configs that already exist from E5 / mixed privacy are skipped through results/done_runs.txt.
+base: configs/k10_base.yaml
+set:
+  fl: {aggregator: {name: autogm, lam_scale: 4.0, outer: 20}}
+grid:
+  seed: [44]
+  fl.alpha: [0.5, 0.1, 100]
+  dp.epsilon: [3.0, null, 1.0, [1.0, 3.0, 8.0]]

@@ -1,0 +1,11 @@
+# Smoke sweep for the IJPE baselines (Findings F59): 2 short rounds of every new aggregator through the real
+# engine (K = 10, DP eps 3, 30% sign-flip attackers). Run after changing aggregators.py or fl_sim.py:
+#   python scripts/run_experiments.py --sweep configs/sweeps/smoke_ijpe.yaml --force
+base: configs/k10_base.yaml
+set:
+  name: smoke
+  fl: {max_rounds: 2, min_rounds: 1, local_epochs: 1}
+  attack: {type: sign_flip, fraction: 0.3}
+grid:
+  fl.aggregator: [{name: multikrum, f: 3}, {name: median}, {name: trimmedmean, beta: 0.3},
+                  {name: fltrust, root_size: 100}]

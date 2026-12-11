@@ -16,7 +16,9 @@ from fedguard.utils import REPO_ROOT
 
 def plot(dataset, classes, y, n_clients, seed, alphas):
     cmap = plt.get_cmap("tab10")
-    fig, axs = plt.subplots(1, len(alphas), figsize=(4.2 * len(alphas), 0.45 * n_clients + 1.6), sharey=True)
+    fig, axs = plt.subplots(1, len(alphas), figsize=(4.2 * len(alphas), 0.45 * n_clients + 1.6), sharey=True,
+                            squeeze=False)
+    axs = axs[0]                                     # 1-D even when a single alpha is plotted
     for ax, a in zip(axs, alphas):
         parts, _ = load_partition(partition_path(dataset, a, n_clients, seed))
         for k, p in enumerate(parts):

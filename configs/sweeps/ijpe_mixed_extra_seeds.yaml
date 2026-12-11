@@ -1,0 +1,8 @@
+# IJPE revision (F59): seeds 45 and 46 for the existing mixed-privacy baselines (as mixed_eps_baselines.yaml).
+base: configs/k10_base.yaml
+set:
+  dp: {epsilon: [1.0, 3.0, 8.0], clip: 2.0}
+grid:
+  seed: [45, 46]
+  fl.aggregator: [{name: autogm, lam_scale: 4.0, outer: 20}, {name: fedavg}]
+  attack: [{type: none, fraction: 0.0}, {type: sign_flip, fraction: 0.3}]

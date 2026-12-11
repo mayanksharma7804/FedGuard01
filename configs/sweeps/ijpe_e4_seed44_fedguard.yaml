@@ -1,0 +1,7 @@
+# IJPE revision (F59): a third seed (44) for the E4 conflict grid, FedGuard (same grid as e4_conflict_fedguard.yaml).
+base: configs/k10_base.yaml
+include: [configs/fedguard_frozen.yaml]
+grid:
+  seed: [44]
+  fl.alpha: [0.5, 0.1, 100]
+  dp.epsilon: [3.0, null, 1.0, [1.0, 3.0, 8.0]]

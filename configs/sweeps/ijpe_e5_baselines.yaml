@@ -1,0 +1,10 @@
+# IJPE revision (Findings F59): stronger baselines on the E5 grid - K = 10, alpha 0.5, eps 3, 30% attackers, 5 seeds.
+# Multi-Krum assumes f = 3 Byzantine clients (the true count, which favours it); the trimmed mean drops 3 + 3 of the
+# 10 values per coordinate (beta 0.3); FLTrust's root set is 100 validation rows that the server already holds.
+base: configs/k10_base.yaml
+grid:
+  seed: [42, 43, 44, 45, 46]
+  fl.aggregator: [{name: multikrum, f: 3}, {name: median}, {name: trimmedmean, beta: 0.3},
+                  {name: fltrust, root_size: 100}]
+  attack: [{type: none, fraction: 0.0}, {type: label_flip, fraction: 0.3}, {type: sign_flip, fraction: 0.3},
+           {type: gaussian, fraction: 0.3}]

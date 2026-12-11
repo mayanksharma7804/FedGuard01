@@ -98,6 +98,11 @@ class FLSimulation:
         for c in self.clients:                       # sigma fixed once per client for the whole budget
             c.meta = dp.client_privacy_plan(c.n, cfg, c.cid)
         self.aggregate = get_aggregator(cfg["fl"]["aggregator"]["name"])
+        self.root_idx = None
+        if cfg["fl"]["aggregator"]["name"] == "fltrust":   # FLTrust's small clean root set, held by the server
+            n_root = int(cfg["fl"]["aggregator"].get("root_size", 100))
+            rng = np.random.default_rng(zlib.crc32(f"fltrust-root-{cfg['seed']}".encode()))
+            self.root_idx = np.sort(rng.choice(len(data.y_va), n_root, replace=False))
         w = class_weights(data.y_tr, data.n_classes, cfg["train"]["class_weight"])
         self.loss_fn = nn.CrossEntropyLoss(weight=None if w is None else w.to(device))
         torch.manual_seed(cfg["seed"])
@@ -133,6 +138,22 @@ class FLSimulation:
 
     def poison(self, delta: torch.Tensor, rs: int) -> torch.Tensor:
         return poison_delta(delta, self.cfg["attack"], rs)
+
+    def server_update(self, global_vec: torch.Tensor, rnd: int, steps: int) -> np.ndarray:
+        """FLTrust's trusted reference update g0: the server trains the current global model on its root set
+        (rows of the validation split, which the server already holds for early stopping) without DP, with the
+        clients' learning rate and the same number of local steps as the median client this round."""
+        t = self.cfg["train"]
+        model = copy.deepcopy(self.global_model)
+        set_flat(model, global_vec)
+        rs = round_seed(self.cfg["seed"], rnd, 10_000)              # distinct from every client id
+        torch.manual_seed(rs)
+        loader = make_loader(self.data.X_va[self.root_idx], self.data.y_va[self.root_idx], t["batch_size"],
+                             shuffle=True, seed=rs, device=self.device)
+        opt = make_optimizer(model, t["lr"])
+        for _ in range(max(1, int(np.ceil(steps / len(loader))))):
+            train_epoch(model, loader, opt, self.loss_fn, self.device)
+        return (flat(model) - global_vec).cpu().numpy()
 
     # ------------------------------------------------------------------ server side
     def noise_radius(self, meta) -> float:
@@ -186,7 +207,11 @@ class FLSimulation:
             X = torch.stack([o["delta"] for o in outs]).cpu().numpy()
             n = np.array([o["meta"]["n"] for o in outs], dtype=float)
             r = np.array([self.noise_radius(o["meta"]) for o in outs])
-            z, w, info = self.aggregate(X, n, r, f["aggregator"])
+            agg_params = f["aggregator"]
+            if self.root_idx is not None:                           # FLTrust: server's own root update
+                steps = int(np.median([o["meta"]["T"] for o in outs]))
+                agg_params = {**agg_params, "g0": self.server_update(g, rnd, steps)}
+            z, w, info = self.aggregate(X, n, r, agg_params)
             g = g + torch.as_tensor(z, dtype=g.dtype, device=g.device)
             set_flat(self.global_model, g)
             train_s = time.perf_counter() - t0 - waited          # compute time only (thermal waits excluded)
@@ -208,7 +233,7 @@ class FLSimulation:
                 row = {"round": rnd, "client": c.cid, "weight": float(wi), "n": c.n,
                        "is_attacker": c.is_attacker, "delta_norm": float(np.linalg.norm(xi)),
                        "client_loss": o["loss"], "declared_radius": float(r[c.cid])}
-                for key in ("dist", "r_eff", "residual", "excess"):          # robust aggregators' diagnostics
+                for key in ("dist", "r_eff", "residual", "excess", "cos", "krum_score"):   # aggregator diagnostics
                     if key in info:
                         row[key] = float(info[key][c.cid])
                 if "s" in info:

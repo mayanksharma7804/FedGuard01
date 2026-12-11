@@ -1,0 +1,8 @@
+# IJPE revision (F59): seeds 45 and 46 for the existing E5 baselines - FedAvg without DP and DP-FedAvg
+# (same grid as p6_attacks_fedavg.yaml), so every method in the main table has 5 paired seeds.
+base: configs/k10_base.yaml
+grid:
+  seed: [45, 46]
+  dp.epsilon: [null, 3.0]
+  attack: [{type: none, fraction: 0.0}, {type: label_flip, fraction: 0.3}, {type: sign_flip, fraction: 0.3},
+           {type: gaussian, fraction: 0.3}]

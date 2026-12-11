@@ -1,0 +1,8 @@
+# IJPE revision (F59): seeds 45 and 46 for AutoGM + DP on the E5 grid (same settings as p6_autogm.yaml).
+base: configs/k10_base.yaml
+set:
+  fl: {aggregator: {name: autogm, lam_scale: 4.0, outer: 20}}
+grid:
+  seed: [45, 46]
+  attack: [{type: none, fraction: 0.0}, {type: label_flip, fraction: 0.3}, {type: sign_flip, fraction: 0.3},
+           {type: gaussian, fraction: 0.3}]

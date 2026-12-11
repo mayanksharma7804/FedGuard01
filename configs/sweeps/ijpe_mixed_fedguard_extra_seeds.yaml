@@ -1,0 +1,8 @@
+# IJPE revision (F59): seeds 45 and 46 for FedGuard under mixed privacy (as mixed_eps_fedguard.yaml).
+base: configs/k10_base.yaml
+include: [configs/fedguard_frozen.yaml]
+set:
+  dp: {epsilon: [1.0, 3.0, 8.0], clip: 2.0}
+grid:
+  seed: [45, 46]
+  attack: [{type: none, fraction: 0.0}, {type: sign_flip, fraction: 0.3}]
