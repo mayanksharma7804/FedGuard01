@@ -49,13 +49,14 @@ Control API is HTTP on 127.0.0.1:8000 (not 9093); SuperLink/SuperNode need .venv
 (they spawn flower-superexec); custom strategy = subclass serverapp.strategy.FedAvg and override
 aggregate_train(server_round, replies).
 
-## Current phase (19 Nov 2026)
-ALL TRAINING DONE: queue fd9b7f16, 144/144 runs (check: run_experiments --sweep <QUEUE> --dry-run -> 0 todo);
-master.csv 207 runs (machine column: laptops 'Friday'/'Harshit', Kaggle 'kaggle-1'..'kaggle-6'; cross-machine F53).
-FedGuard frozen on validation (F50). Superseded 20-round runs: never use (F46). The main laptop does NOT train.
-Now: make_plots.py (all groups) -> results/<group>/ + figures; write report 6.6-6.9 (docs/report/06_results.md),
-rewrite P6-P8 notes, README results table, slide deck (docs/presentation_outline.md), final checks (pytest,
-every number traced to master.csv), final commit. Demo works (F52).
+## Current phase (3 Dec 2026) - IJPE journal revision
+Main campaign done (queue fd9b7f16, 144/144; master.csv 207 runs). Faculty review: cut the paper to the IJPE limit
+(8-10 A4 pages, IJPE template), stronger baselines, more reliable results (Findings F59).
+- New aggregators: multikrum, median, trimmedmean, fltrust (aggregators.py; FLTrust root update in fl_sim.py).
+- Queue c84273ba (configs/sweeps/QUEUE_IJPE_not_run.txt, ijpe_*.yaml, 184 runs) is PREPARED BUT NOT RUN: the team decided
+  (3 Dec) to revise the paper from existing results only. Do not start it unless asked. results/runs/PAUSE stays.
+- Paper work lives in paper/ (tools + IJPE manuscript); the Nov 2026 Word paper is in the parent folder.
+FedGuard frozen on validation (F50). Superseded 20-round runs: never use (F46). Demo works (F52).
 - If local training is ever needed again: scripts\windows\queue_start.ps1 (detached, built-in thermal guard).
 Other machines / Kaggle: docs/FedGuard_Faster_Training_Guide.pdf.
 
