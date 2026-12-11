@@ -19,7 +19,8 @@ displacement that noise + non-IID heterogeneity cannot explain (noise-aware Auto
 - Report macro-F1, per-class recall, benign FPR, epsilon at delta, HRR, attacker weight share.
 - src/fedguard/aggregators.py is pure NumPy (no Flower import). Flower code lives in flower_app/.
 - DataLoader num_workers=0 on Windows. Guard scripts with if __name__ == "__main__":.
-- Never commit data/raw, data/processed, results/runs, *.pt.
+- Never commit data/raw, data/processed, *.pt, or the queue control files results/runs/PAUSE, PAUSE_AFTER_RUN,
+  THROTTLE (gitignored). Run records in results/runs and the demo evidence results/demo_* ARE committed (11 Dec 2026).
 - Every finding (bug caught, data surprise, measurement, decision, negative result) goes into
   Findings.md as a numbered entry: what we did / what we found (numbers) / evidence / decision.
 

@@ -1,0 +1,5 @@
+{
+  "rounds": 10,
+  "seed": 42,
+  "config": "configs/demo_autogm.yaml"
+}

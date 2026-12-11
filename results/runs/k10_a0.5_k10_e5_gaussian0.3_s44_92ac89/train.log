@@ -1,0 +1,42 @@
+[run] k10_a0.5_k10_e5_gaussian0.3_s44_92ac89  device=cuda  clients=10 alpha=0.5 local_epochs=5  aggregator=fedavg  client sizes=[9753, 3981, 4373, 5619, 9502, 1551, 1643, 1297, 2900, 4606]
+  round   1/40  client loss 1.1972  val macro-F1 0.0797  best 0.0797 (round 1)  patience 0/15  *new best  (31.5s) attacker share 0.22
+  round   2/40  client loss 1.0671  val macro-F1 0.0797  best 0.0797 (round 1)  patience 1/15  (31.1s) attacker share 0.22
+  round   3/40  client loss 1.0258  val macro-F1 0.0797  best 0.0797 (round 1)  patience 2/15  (31.6s) attacker share 0.22
+  round   4/40  client loss 1.0064  val macro-F1 0.0799  best 0.0799 (round 4)  patience 0/15  *new best  (31.3s) attacker share 0.22
+  round   5/40  client loss 0.9914  val macro-F1 0.1157  best 0.1157 (round 5)  patience 0/15  *new best  (31.5s) attacker share 0.22
+  round   6/40  client loss 0.9704  val macro-F1 0.1159  best 0.1159 (round 6)  patience 0/15  *new best  (31.4s) attacker share 0.22
+  round   7/40  client loss 0.9354  val macro-F1 0.1297  best 0.1297 (round 7)  patience 0/15  *new best  (31.7s) attacker share 0.22
+  round   8/40  client loss 0.8830  val macro-F1 0.1326  best 0.1326 (round 8)  patience 0/15  *new best  (31.2s) attacker share 0.22
+  round   9/40  client loss 0.8283  val macro-F1 0.1623  best 0.1623 (round 9)  patience 0/15  *new best  (31.5s) attacker share 0.22
+  round  10/40  client loss 0.7595  val macro-F1 0.1596  best 0.1623 (round 9)  patience 1/15  (31.8s) attacker share 0.22
+  round  11/40  client loss 0.7397  val macro-F1 0.1815  best 0.1815 (round 11)  patience 0/15  *new best  (31.2s) attacker share 0.22
+  round  12/40  client loss 0.7027  val macro-F1 0.1911  best 0.1911 (round 12)  patience 0/15  *new best  (31.3s) attacker share 0.22
+  round  13/40  client loss 0.6865  val macro-F1 0.2213  best 0.2213 (round 13)  patience 0/15  *new best  (31.0s) attacker share 0.22
+  round  14/40  client loss 0.6686  val macro-F1 0.2224  best 0.2224 (round 14)  patience 0/15  *new best  (31.5s) attacker share 0.22
+  round  15/40  client loss 0.6165  val macro-F1 0.2263  best 0.2263 (round 15)  patience 0/15  *new best  (31.3s) attacker share 0.22
+  round  16/40  client loss 0.6251  val macro-F1 0.2775  best 0.2775 (round 16)  patience 0/15  *new best  (31.9s) attacker share 0.22
+  round  17/40  client loss 0.6140  val macro-F1 0.2415  best 0.2775 (round 16)  patience 1/15  (30.6s) attacker share 0.22
+  round  18/40  client loss 0.5910  val macro-F1 0.2416  best 0.2775 (round 16)  patience 2/15  (31.2s) attacker share 0.22
+  round  19/40  client loss 0.6252  val macro-F1 0.1688  best 0.2775 (round 16)  patience 3/15  (31.5s) attacker share 0.22
+  round  20/40  client loss 0.5874  val macro-F1 0.2407  best 0.2775 (round 16)  patience 4/15  (31.7s) attacker share 0.22
+  round  21/40  client loss 0.5626  val macro-F1 0.2963  best 0.2963 (round 21)  patience 0/15  *new best  (31.5s) attacker share 0.22
+  round  22/40  client loss 0.5751  val macro-F1 0.3019  best 0.3019 (round 22)  patience 0/15  *new best  (31.1s) attacker share 0.22
+  round  23/40  client loss 0.5564  val macro-F1 0.3075  best 0.3075 (round 23)  patience 0/15  *new best  (31.0s) attacker share 0.22
+  round  24/40  client loss 0.5550  val macro-F1 0.3088  best 0.3088 (round 24)  patience 0/15  *new best  (31.1s) attacker share 0.22
+  round  25/40  client loss 0.5573  val macro-F1 0.3144  best 0.3144 (round 25)  patience 0/15  *new best  (32.5s) attacker share 0.22
+  round  26/40  client loss 0.5472  val macro-F1 0.3085  best 0.3144 (round 25)  patience 1/15  (32.2s) attacker share 0.22
+  round  27/40  client loss 0.5423  val macro-F1 0.3051  best 0.3144 (round 25)  patience 2/15  (31.4s) attacker share 0.22
+  round  28/40  client loss 0.5278  val macro-F1 0.3128  best 0.3144 (round 25)  patience 3/15  (30.9s) attacker share 0.22
+  round  29/40  client loss 0.5408  val macro-F1 0.3286  best 0.3286 (round 29)  patience 0/15  *new best  (31.3s) attacker share 0.22
+  round  30/40  client loss 0.5213  val macro-F1 0.3208  best 0.3286 (round 29)  patience 1/15  (31.8s) attacker share 0.22
+  round  31/40  client loss 0.5626  val macro-F1 0.3262  best 0.3286 (round 29)  patience 2/15  (31.3s) attacker share 0.22
+  round  32/40  client loss 0.5267  val macro-F1 0.3343  best 0.3343 (round 32)  patience 0/15  *new best  (31.2s) attacker share 0.22
+  round  33/40  client loss 0.5485  val macro-F1 0.3336  best 0.3343 (round 32)  patience 1/15  (31.5s) attacker share 0.22
+  round  34/40  client loss 0.5145  val macro-F1 0.3489  best 0.3489 (round 34)  patience 0/15  *new best  (31.3s) attacker share 0.22
+  round  35/40  client loss 0.4975  val macro-F1 0.3362  best 0.3489 (round 34)  patience 1/15  (30.9s) attacker share 0.22
+  round  36/40  client loss 0.5038  val macro-F1 0.3364  best 0.3489 (round 34)  patience 2/15  (31.1s) attacker share 0.22
+  round  37/40  client loss 0.4959  val macro-F1 0.3482  best 0.3489 (round 34)  patience 3/15  (31.5s) attacker share 0.22
+  round  38/40  client loss 0.5106  val macro-F1 0.3616  best 0.3616 (round 38)  patience 0/15  *new best  (31.1s) attacker share 0.22
+  round  39/40  client loss 0.4930  val macro-F1 0.3756  best 0.3756 (round 39)  patience 0/15  *new best  (31.2s) attacker share 0.22
+  round  40/40  client loss 0.5027  val macro-F1 0.3461  best 0.3756 (round 39)  patience 1/15  (31.4s) attacker share 0.22
+      test macro-F1 0.3595  acc 0.8750  benign FPR 0.0481  detection 0.8767  best round 39/40  31.4s/round

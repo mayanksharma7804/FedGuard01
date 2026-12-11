@@ -1,0 +1,54 @@
+{
+  "clients": [
+    {
+      "client": 0,
+      "n": 3649,
+      "epsilon": 3.0,
+      "attacker": true,
+      "declared_radius": 1.6928088873283738
+    },
+    {
+      "client": 1,
+      "n": 1856,
+      "epsilon": 1.0,
+      "attacker": false,
+      "declared_radius": 3.5931399488024804
+    },
+    {
+      "client": 2,
+      "n": 15688,
+      "epsilon": 8.0,
+      "attacker": false,
+      "declared_radius": 1.586451153307654
+    },
+    {
+      "client": 3,
+      "n": 18953,
+      "epsilon": 8.0,
+      "attacker": false,
+      "declared_radius": 1.7075931498319146
+    },
+    {
+      "client": 4,
+      "n": 5079,
+      "epsilon": 3.0,
+      "attacker": false,
+      "declared_radius": 1.7250159195542194
+    }
+  ],
+  "aggregator": {
+    "name": "fedguard",
+    "mode": "quadrature",
+    "k_mad": 2.0,
+    "lam_scale": 4.0,
+    "outer": 20,
+    "noise_tol_z": 3.0,
+    "s_floor": "noise"
+  },
+  "attack": {
+    "type": "gaussian",
+    "fraction": 0.2
+  },
+  "rounds": 10,
+  "config": "configs/demo_fedguard.yaml"
+}

@@ -1,8 +1,12 @@
 # data and big outputs never go to GitHub
 data/raw/
 data/processed/
-results/runs/
 logs/
+# run records in results/runs ARE committed (11 Dec 2026); its queue control files never are -
+# a committed PAUSE would stop the sweeps on every machine that clones the repo
+results/runs/PAUSE
+results/runs/PAUSE_AFTER_RUN
+results/runs/THROTTLE
 *.pt
 *.npz
 !partitions/*.npz
@@ -14,9 +18,6 @@ __pycache__/
 .pytest_cache/
 .env
 *.egg-info/
-
-# live-demo rehearsal outputs (re-created by scripts/windows/demo_flower.ps1)
-results/demo_*/
 
 # run exports for moving results between machines (scripts/export_runs.py)
 results/exports/

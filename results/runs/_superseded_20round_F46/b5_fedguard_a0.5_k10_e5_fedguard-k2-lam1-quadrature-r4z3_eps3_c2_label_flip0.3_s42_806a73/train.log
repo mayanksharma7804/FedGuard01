@@ -1,0 +1,34 @@
+[run] b5_fedguard_a0.5_k10_e5_fedguard-k2-lam1-quadrature-r4z3_eps3_c2_label_flip0.3_s42_806a73  device=cuda  clients=10 alpha=0.5 local_epochs=5  aggregator=fedguard  client sizes=[1711, 10976, 8041, 6757, 2189, 3345, 1351, 4275, 5370, 1210]
+  DP-SGD: target eps=3.0 over 20 rounds, delta=1/N per client, C=2
+    client 0: n=  1711  eps=3  T=  35/round  sigma=4.600  delta=5.84e-04  declared radius=8.9515
+    client 1: n= 10976  eps=3  T= 215/round  sigma=2.178  delta=9.11e-05  declared radius=10.0511
+    client 2: n=  8041  eps=3  T= 160/round  sigma=2.451  delta=1.24e-04  declared radius=9.9149
+    client 3: n=  6757  eps=3  T= 135/round  sigma=2.627  delta=1.48e-04  declared radius=9.7996
+    client 4: n=  2189  eps=3  T=  45/round  sigma=4.141  delta=4.57e-04  declared radius=9.1748
+    client 5: n=  3345  eps=3  T=  70/round  sigma=3.438  delta=2.99e-04  declared radius=9.6994
+    client 6: n=  1351  eps=3  T=  30/round  sigma=4.883  delta=7.40e-04  declared radius=9.5406
+    client 7: n=  4275  eps=3  T=  85/round  sigma=3.184  delta=2.34e-04  declared radius=9.3860
+    client 8: n=  5370  eps=3  T= 105/round  sigma=2.920  delta=1.86e-04  declared radius=9.4179
+    client 9: n=  1210  eps=3  T=  25/round  sigma=5.293  delta=8.26e-04  declared radius=8.7777
+  round   1/20  client loss 0.8971  val macro-F1 0.0797  best 0.0797 (round 1)  patience 0/5  *new best  (397.4s)  weights max 0.10 HRR 0.00 attacker share 0.30
+[run] b5_fedguard_a0.5_k10_e5_fedguard-k2-lam1-quadrature-r4z3_eps3_c2_label_flip0.3_s42_806a73  device=cuda  clients=10 alpha=0.5 local_epochs=5  aggregator=fedguard  client sizes=[1711, 10976, 8041, 6757, 2189, 3345, 1351, 4275, 5370, 1210]
+  DP-SGD: target eps=3.0 over 20 rounds, delta=1/N per client, C=2
+    client 0: n=  1711  eps=3  T=  35/round  sigma=4.600  delta=5.84e-04  declared radius=8.9515
+    client 1: n= 10976  eps=3  T= 215/round  sigma=2.178  delta=9.11e-05  declared radius=10.0511
+    client 2: n=  8041  eps=3  T= 160/round  sigma=2.451  delta=1.24e-04  declared radius=9.9149
+    client 3: n=  6757  eps=3  T= 135/round  sigma=2.627  delta=1.48e-04  declared radius=9.7996
+    client 4: n=  2189  eps=3  T=  45/round  sigma=4.141  delta=4.57e-04  declared radius=9.1748
+    client 5: n=  3345  eps=3  T=  70/round  sigma=3.438  delta=2.99e-04  declared radius=9.6994
+    client 6: n=  1351  eps=3  T=  30/round  sigma=4.883  delta=7.40e-04  declared radius=9.5406
+    client 7: n=  4275  eps=3  T=  85/round  sigma=3.184  delta=2.34e-04  declared radius=9.3860
+    client 8: n=  5370  eps=3  T= 105/round  sigma=2.920  delta=1.86e-04  declared radius=9.4179
+    client 9: n=  1210  eps=3  T=  25/round  sigma=5.293  delta=8.26e-04  declared radius=8.7777
+  resumed from checkpoint after round 1 (best 0.0797 at round 1)
+  round   2/20  client loss 0.8139  val macro-F1 0.0797  best 0.0797 (round 1)  patience 1/5  (109.7s)  weights max 0.17 HRR 0.57 attacker share 0.50
+  round   3/20  client loss 0.8579  val macro-F1 0.0797  best 0.0797 (round 1)  patience 2/5  (108.6s)  weights max 0.14 HRR 0.43 attacker share 0.43
+  round   4/20  client loss 0.8848  val macro-F1 0.0797  best 0.0797 (round 1)  patience 3/5  (108.6s)  weights max 0.14 HRR 0.43 attacker share 0.43
+  round   5/20  client loss 0.8723  val macro-F1 0.0797  best 0.0797 (round 1)  patience 4/5  (108.8s)  weights max 0.11 HRR 0.14 attacker share 0.33
+  round   6/20  client loss 0.8726  val macro-F1 0.0797  best 0.0797 (round 1)  patience 5/5  (108.2s)  weights max 0.12 HRR 0.29 attacker share 0.38
+  early stop at round 6 (best round 1, val macro-F1 0.0797)
+      privacy: eps spent (max over clients) 1.531 after 6 rounds (target 3 for 20)
+      test macro-F1 0.0797  acc 0.6632  benign FPR 0.0000  detection 0.0000  best round 1/6  156.9s/round

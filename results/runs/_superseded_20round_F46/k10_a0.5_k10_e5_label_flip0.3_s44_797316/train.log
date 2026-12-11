@@ -1,0 +1,9 @@
+[run] k10_a0.5_k10_e5_label_flip0.3_s44_797316  device=cuda  clients=10 alpha=0.5 local_epochs=5  aggregator=fedavg  client sizes=[9753, 3981, 4373, 5619, 9502, 1551, 1643, 1297, 2900, 4606]
+  round   1/20  client loss 0.8728  val macro-F1 0.0797  best 0.0797 (round 1)  patience 0/5  *new best  (29.1s) attacker share 0.22
+  round   2/20  client loss 0.7254  val macro-F1 0.0797  best 0.0797 (round 1)  patience 1/5  (29.0s) attacker share 0.22
+  round   3/20  client loss 0.7015  val macro-F1 0.0797  best 0.0797 (round 1)  patience 2/5  (29.1s) attacker share 0.22
+  round   4/20  client loss 0.6839  val macro-F1 0.0797  best 0.0797 (round 1)  patience 3/5  (29.1s) attacker share 0.22
+  round   5/20  client loss 0.6747  val macro-F1 0.0797  best 0.0797 (round 1)  patience 4/5  (28.9s) attacker share 0.22
+  round   6/20  client loss 0.6587  val macro-F1 0.0797  best 0.0797 (round 1)  patience 5/5  (29.0s) attacker share 0.22
+  early stop at round 6 (best round 1, val macro-F1 0.0797)
+      test macro-F1 0.0797  acc 0.6632  benign FPR 0.0000  detection 0.0000  best round 1/6  29.0s/round

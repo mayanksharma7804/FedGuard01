@@ -1,0 +1,11 @@
+[run] k10_a0.5_k10_e5_autogm-lam4_sign_flip0.3_s42_f09396  device=cuda  clients=10 alpha=0.5 local_epochs=5  aggregator=autogm  client sizes=[1711, 10976, 8041, 6757, 2189, 3345, 1351, 4275, 5370, 1210]
+  round   1/20  client loss 1.1415  val macro-F1 0.0797  best 0.0797 (round 1)  patience 0/5  *new best  (29.5s)  weights max 0.33 HRR 0.14 attacker share 0.00
+  round   2/20  client loss 1.0337  val macro-F1 0.0797  best 0.0797 (round 1)  patience 1/5  (30.2s)  weights max 0.32 HRR 0.29 attacker share 0.14
+  round   3/20  client loss 1.0118  val macro-F1 0.0806  best 0.0806 (round 3)  patience 0/5  *new best  (30.4s)  weights max 0.32 HRR 0.29 attacker share 0.13
+  round   4/20  client loss 0.9920  val macro-F1 0.0806  best 0.0806 (round 3)  patience 1/5  (30.4s)  weights max 0.32 HRR 0.29 attacker share 0.13
+  round   5/20  client loss 0.9783  val macro-F1 0.0806  best 0.0806 (round 3)  patience 2/5  (30.0s)  weights max 0.32 HRR 0.29 attacker share 0.13
+  round   6/20  client loss 0.9643  val macro-F1 0.0806  best 0.0806 (round 3)  patience 3/5  (30.1s)  weights max 0.32 HRR 0.29 attacker share 0.15
+  round   7/20  client loss 0.9615  val macro-F1 0.0806  best 0.0806 (round 3)  patience 4/5  (30.9s)  weights max 0.31 HRR 0.29 attacker share 0.15
+  round   8/20  client loss 0.9349  val macro-F1 0.0806  best 0.0806 (round 3)  patience 5/5  (32.5s)  weights max 0.32 HRR 0.29 attacker share 0.11
+  early stop at round 8 (best round 3, val macro-F1 0.0806)
+      test macro-F1 0.0819  acc 0.6631  benign FPR 0.0006  detection 0.0020  best round 3/8  30.5s/round

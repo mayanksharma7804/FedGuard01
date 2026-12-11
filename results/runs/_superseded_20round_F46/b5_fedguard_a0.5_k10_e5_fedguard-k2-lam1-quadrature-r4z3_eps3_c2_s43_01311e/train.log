@@ -1,0 +1,21 @@
+[run] b5_fedguard_a0.5_k10_e5_fedguard-k2-lam1-quadrature-r4z3_eps3_c2_s43_01311e  device=cuda  clients=10 alpha=0.5 local_epochs=5  aggregator=fedguard  client sizes=[1541, 11546, 6434, 3047, 1441, 7730, 5418, 571, 3399, 4098]
+  DP-SGD: target eps=3.0 over 20 rounds, delta=1/N per client, C=2
+    client 0: n=  1541  eps=3  T=  35/round  sigma=4.570  delta=6.49e-04  declared radius=9.8648
+    client 1: n= 11546  eps=3  T= 230/round  sigma=2.119  delta=8.66e-05  declared radius=10.2773
+    client 2: n=  6434  eps=3  T= 130/round  sigma=2.666  delta=1.55e-04  declared radius=9.8779
+    client 3: n=  3047  eps=3  T=  60/round  sigma=3.682  delta=3.28e-04  declared radius=9.0474
+    client 4: n=  1441  eps=3  T=  30/round  sigma=4.902  delta=6.94e-04  declared radius=8.9801
+    client 5: n=  7730  eps=3  T= 155/round  sigma=2.480  delta=1.29e-04  declared radius=9.9547
+    client 6: n=  5418  eps=3  T= 110/round  sigma=2.852  delta=1.85e-04  declared radius=9.7583
+    client 7: n=   571  eps=3  T=  15/round  sigma=6.426  delta=1.75e-03  declared radius=10.5135
+    client 8: n=  3399  eps=3  T=  70/round  sigma=3.438  delta=2.94e-04  declared radius=9.5391
+    client 9: n=  4098  eps=3  T=  85/round  sigma=3.174  delta=2.44e-04  declared radius=9.7455
+  round   1/20  client loss 1.4291  val macro-F1 0.0797  best 0.0797 (round 1)  patience 0/5  *new best  (110.6s)  weights max 0.10 HRR 0.00
+  round   2/20  client loss 1.3475  val macro-F1 0.0797  best 0.0797 (round 1)  patience 1/5  (108.0s)  weights max 0.11 HRR 0.10
+  round   3/20  client loss 1.3644  val macro-F1 0.0797  best 0.0797 (round 1)  patience 2/5  (110.3s)  weights max 0.11 HRR 0.10
+  round   4/20  client loss 1.3673  val macro-F1 0.0797  best 0.0797 (round 1)  patience 3/5  (108.2s)  weights max 0.11 HRR 0.10
+  round   5/20  client loss 1.3717  val macro-F1 0.0797  best 0.0797 (round 1)  patience 4/5  (109.7s)  weights max 0.10 HRR 0.00
+  round   6/20  client loss 1.3577  val macro-F1 0.0797  best 0.0797 (round 1)  patience 5/5  (110.2s)  weights max 0.10 HRR 0.00
+  early stop at round 6 (best round 1, val macro-F1 0.0797)
+      privacy: eps spent (max over clients) 1.531 after 6 rounds (target 3 for 20)
+      test macro-F1 0.0797  acc 0.6632  benign FPR 0.0000  detection 0.0000  best round 1/6  109.5s/round

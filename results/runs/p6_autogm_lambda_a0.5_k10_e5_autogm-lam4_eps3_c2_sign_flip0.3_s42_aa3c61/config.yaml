@@ -1,0 +1,35 @@
+name: p6_autogm_lambda
+dataset: nf_unsw
+seed: 42
+model:
+  conv1: 32
+  conv2: 64
+  hidden: 64
+  dropout: 0.3
+train:
+  lr: 0.2
+  batch_size: 256
+  max_epochs: 200
+  patience: 20
+  min_epochs: 20
+  class_weight: none
+  eval_batch: 4096
+  device: auto
+fl:
+  clients: 10
+  alpha: 0.5
+  local_epochs: 5
+  max_rounds: 40
+  patience: 15
+  min_rounds: 10
+  aggregator:
+    name: autogm
+    lam_scale: 4.0
+    outer: 20
+dp:
+  epsilon: 3.0
+  delta: auto
+  clip: 2.0
+attack:
+  type: sign_flip
+  fraction: 0.3

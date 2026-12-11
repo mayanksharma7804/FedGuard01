@@ -1,0 +1,230 @@
+{
+  "macro_f1": 0.14177578166096577,
+  "weighted_f1": 0.46881284303217025,
+  "accuracy": 0.46359048305695744,
+  "benign_fpr": 0.613335749229933,
+  "attack_detection_rate": 0.8430253300035676,
+  "binary_f1": 0.5526838966202784,
+  "per_class": {
+    "Benign": {
+      "precision": 0.8290598290598291,
+      "recall": 0.38666425077006705,
+      "f1": 0.5273693315210676,
+      "support": 5519
+    },
+    "Analysis": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 58
+    },
+    "Backdoor": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 22
+    },
+    "DoS": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 249
+    },
+    "Exploits": {
+      "precision": 0.2835557299843014,
+      "recall": 0.8266590389016019,
+      "f1": 0.42226767971946233,
+      "support": 1748
+    },
+    "Fuzzers": {
+      "precision": 0.4279141104294479,
+      "recall": 0.5166666666666667,
+      "f1": 0.46812080536912754,
+      "support": 540
+    },
+    "Generic": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 138
+    },
+    "Reconnaissance": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 27
+    },
+    "Shellcode": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 17
+    },
+    "Worms": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 4
+    }
+  },
+  "confusion_matrix": [
+    [
+      2134,
+      0,
+      0,
+      0,
+      3129,
+      256,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      25,
+      0,
+      0,
+      0,
+      33,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0,
+      0,
+      9,
+      10,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      35,
+      0,
+      0,
+      0,
+      199,
+      15,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      229,
+      0,
+      0,
+      0,
+      1445,
+      74,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      96,
+      0,
+      0,
+      0,
+      165,
+      279,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      44,
+      0,
+      0,
+      0,
+      90,
+      4,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      23,
+      4,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      6,
+      0,
+      0,
+      0,
+      1,
+      10,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "best_round": 31,
+  "rounds_run": 40,
+  "best_val_macro_f1": 0.14177578166096577,
+  "train_seconds_total": 702.7822035190002,
+  "seconds_per_round_mean": 17.49682543242493,
+  "n_params": 40266,
+  "client_sizes": [
+    3490,
+    10831,
+    215,
+    465,
+    3548,
+    3519,
+    1526,
+    2626,
+    18456,
+    549
+  ],
+  "attackers": [],
+  "hrr_mean": 0.4025,
+  "attacker_share_mean": 0.0,
+  "declared_radius_per_client": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "epsilon_target": null,
+  "epsilon_spent_max": null,
+  "seed": 42,
+  "data_fingerprint": "7d2ba3260f5740ab",
+  "device": "cuda"
+}

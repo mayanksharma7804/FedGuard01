@@ -1,0 +1,52 @@
+[run] k10_a0.5_k10_e5_autogm-lam4_eps3_c2_label_flip0.3_s42_3a70b5  device=cuda  clients=10 alpha=0.5 local_epochs=5  aggregator=autogm  client sizes=[1711, 10976, 8041, 6757, 2189, 3345, 1351, 4275, 5370, 1210]
+  DP-SGD: target eps=3.0 over 40 rounds, delta=1/N per client, C=2
+    client 0: n=  1711  eps=3  T=  35/round  sigma=6.445  delta=5.84e-04  declared radius=12.5435
+    client 1: n= 10976  eps=3  T= 215/round  sigma=2.988  delta=9.11e-05  declared radius=13.7921
+    client 2: n=  8041  eps=3  T= 160/round  sigma=3.379  delta=1.24e-04  declared radius=13.6676
+    client 3: n=  6757  eps=3  T= 135/round  sigma=3.633  delta=1.48e-04  declared radius=13.5519
+    client 4: n=  2189  eps=3  T=  45/round  sigma=5.781  delta=4.57e-04  declared radius=12.8101
+    client 5: n=  3345  eps=3  T=  70/round  sigma=4.785  delta=2.99e-04  declared radius=13.5020
+    client 6: n=  1351  eps=3  T=  30/round  sigma=6.836  delta=7.40e-04  declared radius=13.3569
+    client 7: n=  4275  eps=3  T=  85/round  sigma=4.414  delta=2.34e-04  declared radius=13.0138
+    client 8: n=  5370  eps=3  T= 105/round  sigma=4.043  delta=1.86e-04  declared radius=13.0402
+    client 9: n=  1210  eps=3  T=  25/round  sigma=7.422  delta=8.26e-04  declared radius=12.3083
+  round   1/40  client loss 0.8973  val macro-F1 0.0797  best 0.0797 (round 1)  patience 0/15  *new best  (83.2s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round   2/40  client loss 0.8173  val macro-F1 0.0797  best 0.0797 (round 1)  patience 1/15  (83.2s)  weights max 0.12 HRR 0.00 attacker share 0.34
+  round   3/40  client loss 0.8368  val macro-F1 0.0797  best 0.0797 (round 1)  patience 2/15  (82.6s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round   4/40  client loss 0.8544  val macro-F1 0.0797  best 0.0797 (round 1)  patience 3/15  (83.2s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round   5/40  client loss 0.8617  val macro-F1 0.0797  best 0.0797 (round 1)  patience 4/15  (82.9s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round   6/40  client loss 0.8763  val macro-F1 0.0797  best 0.0797 (round 1)  patience 5/15  (82.7s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round   7/40  client loss 0.8956  val macro-F1 0.0797  best 0.0797 (round 1)  patience 6/15  (83.3s)  weights max 0.12 HRR 0.00 attacker share 0.34
+  round   8/40  client loss 0.8960  val macro-F1 0.0797  best 0.0797 (round 1)  patience 7/15  (82.9s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round   9/40  client loss 0.9036  val macro-F1 0.1216  best 0.1216 (round 9)  patience 0/15  *new best  (82.5s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round  10/40  client loss 0.9087  val macro-F1 0.0797  best 0.1216 (round 9)  patience 1/15  (82.9s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round  11/40  client loss 0.9066  val macro-F1 0.0797  best 0.1216 (round 9)  patience 2/15  (82.9s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round  12/40  client loss 0.9211  val macro-F1 0.1160  best 0.1216 (round 9)  patience 3/15  (83.2s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round  13/40  client loss 0.8945  val macro-F1 0.0797  best 0.1216 (round 9)  patience 4/15  (82.9s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round  14/40  client loss 0.9085  val macro-F1 0.0820  best 0.1216 (round 9)  patience 5/15  (82.7s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round  15/40  client loss 0.8977  val macro-F1 0.0816  best 0.1216 (round 9)  patience 6/15  (82.9s)  weights max 0.13 HRR 0.00 attacker share 0.33
+  round  16/40  client loss 0.8942  val macro-F1 0.1291  best 0.1291 (round 16)  patience 0/15  *new best  (82.9s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round  17/40  client loss 0.8825  val macro-F1 0.0839  best 0.1291 (round 16)  patience 1/15  (82.8s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round  18/40  client loss 0.8825  val macro-F1 0.1163  best 0.1291 (round 16)  patience 2/15  (81.2s)  weights max 0.13 HRR 0.00 attacker share 0.33
+  round  19/40  client loss 0.8481  val macro-F1 0.0928  best 0.1291 (round 16)  patience 3/15  (82.3s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round  20/40  client loss 0.8582  val macro-F1 0.0910  best 0.1291 (round 16)  patience 4/15  (82.3s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round  21/40  client loss 0.8578  val macro-F1 0.0797  best 0.1291 (round 16)  patience 5/15  (82.3s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round  22/40  client loss 0.8458  val macro-F1 0.1543  best 0.1543 (round 22)  patience 0/15  *new best  (82.2s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round  23/40  client loss 0.8567  val macro-F1 0.0806  best 0.1543 (round 22)  patience 1/15  (82.4s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round  24/40  client loss 0.8513  val macro-F1 0.0797  best 0.1543 (round 22)  patience 2/15  (82.4s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round  25/40  client loss 0.8398  val macro-F1 0.0797  best 0.1543 (round 22)  patience 3/15  (82.1s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round  26/40  client loss 0.8389  val macro-F1 0.1240  best 0.1543 (round 22)  patience 4/15  (82.2s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round  27/40  client loss 0.8481  val macro-F1 0.0885  best 0.1543 (round 22)  patience 5/15  (82.6s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round  28/40  client loss 0.8232  val macro-F1 0.0858  best 0.1543 (round 22)  patience 6/15  (82.4s)  weights max 0.13 HRR 0.00 attacker share 0.33
+  round  29/40  client loss 0.8139  val macro-F1 0.1049  best 0.1543 (round 22)  patience 7/15  (82.0s)  weights max 0.13 HRR 0.00 attacker share 0.33
+  round  30/40  client loss 0.8114  val macro-F1 0.0961  best 0.1543 (round 22)  patience 8/15  (82.2s)  weights max 0.13 HRR 0.00 attacker share 0.33
+  round  31/40  client loss 0.8158  val macro-F1 0.0981  best 0.1543 (round 22)  patience 9/15  (82.5s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round  32/40  client loss 0.8313  val macro-F1 0.0848  best 0.1543 (round 22)  patience 10/15  (83.1s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round  33/40  client loss 0.8268  val macro-F1 0.1013  best 0.1543 (round 22)  patience 11/15  (82.5s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round  34/40  client loss 0.8212  val macro-F1 0.1005  best 0.1543 (round 22)  patience 12/15  (81.9s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round  35/40  client loss 0.8131  val macro-F1 0.0855  best 0.1543 (round 22)  patience 13/15  (81.7s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round  36/40  client loss 0.8088  val macro-F1 0.0806  best 0.1543 (round 22)  patience 14/15  (102.2s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  round  37/40  client loss 0.8203  val macro-F1 0.1327  best 0.1543 (round 22)  patience 15/15  (112.8s)  weights max 0.12 HRR 0.00 attacker share 0.33
+  early stop at round 37 (best round 22, val macro-F1 0.1543)
+      privacy: eps spent (max over clients) 2.867 after 37 rounds (target 3 for 40)
+      test macro-F1 0.1568  acc 0.7231  benign FPR 0.0623  detection 0.4160  best round 22/37  83.9s/round

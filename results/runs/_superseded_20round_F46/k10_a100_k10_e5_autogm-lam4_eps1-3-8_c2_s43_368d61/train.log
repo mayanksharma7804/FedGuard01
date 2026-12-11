@@ -1,0 +1,33 @@
+[run] k10_a100_k10_e5_autogm-lam4_eps1-3-8_c2_s43_368d61  device=cuda  clients=10 alpha=100 local_epochs=5  aggregator=autogm  client sizes=[4157, 4204, 4409, 5037, 4410, 4380, 4777, 4452, 4545, 4854]
+  DP-SGD: target eps=[1.0, 3.0, 8.0] over 20 rounds, delta=1/N per client, C=2
+    client 0: n=  4157  eps=1  T=  85/round  sigma=8.047  delta=2.41e-04  declared radius=24.4048
+    client 1: n=  4204  eps=3  T=  85/round  sigma=3.174  delta=2.38e-04  declared radius=9.5088
+    client 2: n=  4409  eps=8  T=  90/round  sigma=1.509  delta=2.27e-04  declared radius=4.7086
+    client 3: n=  5037  eps=1  T= 100/round  sigma=7.578  delta=1.99e-04  declared radius=24.2336
+    client 4: n=  4410  eps=3  T=  90/round  sigma=3.101  delta=2.27e-04  declared radius=9.6367
+    client 5: n=  4380  eps=8  T=  90/round  sigma=1.508  delta=2.28e-04  declared radius=4.7241
+    client 6: n=  4777  eps=1  T=  95/round  sigma=7.734  delta=2.09e-04  declared radius=24.1070
+    client 7: n=  4452  eps=3  T=  90/round  sigma=3.105  delta=2.25e-04  declared radius=9.5737
+    client 8: n=  4545  eps=8  T=  90/round  sigma=1.510  delta=2.20e-04  declared radius=4.5628
+    client 9: n=  4854  eps=1  T=  95/round  sigma=7.734  delta=2.06e-04  declared radius=23.7288
+  round   1/20  client loss 1.4903  val macro-F1 0.0797  best 0.0797 (round 1)  patience 0/5  *new best  (45.7s)  weights max 0.24 HRR 0.40
+  round   2/20  client loss 1.4022  val macro-F1 0.0797  best 0.0797 (round 1)  patience 1/5  (48.5s)  weights max 0.24 HRR 0.40
+  round   3/20  client loss 1.3754  val macro-F1 0.0797  best 0.0797 (round 1)  patience 2/5  (49.2s)  weights max 0.24 HRR 0.40
+  round   4/20  client loss 1.3328  val macro-F1 0.1106  best 0.1106 (round 4)  patience 0/5  *new best  (47.2s)  weights max 0.24 HRR 0.40
+  round   5/20  client loss 1.3657  val macro-F1 0.1215  best 0.1215 (round 5)  patience 0/5  *new best  (40.4s)  weights max 0.24 HRR 0.40
+  round   6/20  client loss 1.3789  val macro-F1 0.1319  best 0.1319 (round 6)  patience 0/5  *new best  (46.9s)  weights max 0.24 HRR 0.40
+  round   7/20  client loss 1.3943  val macro-F1 0.1320  best 0.1319 (round 6)  patience 1/5  (69.8s)  weights max 0.24 HRR 0.40
+[run] k10_a100_k10_e5_autogm-lam4_eps1-3-8_c2_s43_368d61  device=cuda  clients=10 alpha=100 local_epochs=5  aggregator=autogm  client sizes=[4157, 4204, 4409, 5037, 4410, 4380, 4777, 4452, 4545, 4854]
+  DP-SGD: target eps=[1.0, 3.0, 8.0] over 20 rounds, delta=1/N per client, C=2
+    client 0: n=  4157  eps=1  T=  85/round  sigma=8.047  delta=2.41e-04  declared radius=24.4048
+    client 1: n=  4204  eps=3  T=  85/round  sigma=3.174  delta=2.38e-04  declared radius=9.5088
+    client 2: n=  4409  eps=8  T=  90/round  sigma=1.509  delta=2.27e-04  declared radius=4.7086
+    client 3: n=  5037  eps=1  T= 100/round  sigma=7.578  delta=1.99e-04  declared radius=24.2336
+    client 4: n=  4410  eps=3  T=  90/round  sigma=3.101  delta=2.27e-04  declared radius=9.6367
+    client 5: n=  4380  eps=8  T=  90/round  sigma=1.508  delta=2.28e-04  declared radius=4.7241
+    client 6: n=  4777  eps=1  T=  95/round  sigma=7.734  delta=2.09e-04  declared radius=24.1070
+    client 7: n=  4452  eps=3  T=  90/round  sigma=3.105  delta=2.25e-04  declared radius=9.5737
+    client 8: n=  4545  eps=8  T=  90/round  sigma=1.510  delta=2.20e-04  declared radius=4.5628
+    client 9: n=  4854  eps=1  T=  95/round  sigma=7.734  delta=2.06e-04  declared radius=23.7288
+  resumed from checkpoint after round 7 (best 0.1319 at round 6)
+  round   8/20  client loss 1.3637  val macro-F1 0.1669  best 0.1669 (round 8)  patience 0/5  *new best  (75.9s)  weights max 0.24 HRR 0.40

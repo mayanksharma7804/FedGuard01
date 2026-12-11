@@ -1,0 +1,8 @@
+[run] sel_local_epochs_a0.5_k5_e5_s42_3327b8  device=cuda  clients=5 alpha=0.5 local_epochs=5  aggregator=fedavg  client sizes=[3649, 1856, 15688, 18953, 5079]
+  round   1/60  client loss 1.1106  val macro-F1 0.1831  best 0.1831 (round 1)  patience 0/6  *new best  (35.2s)
+  round   2/60  client loss 0.7362  val macro-F1 0.2770  best 0.2770 (round 2)  patience 0/6  *new best  (32.8s)
+  round   3/60  client loss 0.6069  val macro-F1 0.3175  best 0.3175 (round 3)  patience 0/6  *new best  (25.0s)
+  round   4/60  client loss 0.5554  val macro-F1 0.3420  best 0.3420 (round 4)  patience 0/6  *new best  (23.9s)
+  round   5/60  client loss 0.4877  val macro-F1 0.3497  best 0.3497 (round 5)  patience 0/6  *new best  (28.8s)
+  round   6/60  client loss 0.4630  val macro-F1 0.3810  best 0.3810 (round 6)  patience 0/6  *new best  (24.8s)
+  round   7/60  client loss 0.4637  val macro-F1 0.4007  best 0.4007 (round 7)  patience 0/6  *new best  (25.1s)

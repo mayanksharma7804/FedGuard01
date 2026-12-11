@@ -1,0 +1,21 @@
+[run] k10_a0.5_k10_e5_eps3_c2_sign_flip0.3_s44_dfb34c  device=cuda  clients=10 alpha=0.5 local_epochs=5  aggregator=fedavg  client sizes=[9753, 3981, 4373, 5619, 9502, 1551, 1643, 1297, 2900, 4606]
+  DP-SGD: target eps=3.0 over 20 rounds, delta=1/N per client, C=2
+    client 0: n=  9753  eps=3  T= 195/round  sigma=2.261  delta=1.03e-04  declared radius=10.1358
+    client 1: n=  3981  eps=3  T=  80/round  sigma=3.262  delta=2.51e-04  declared radius=9.4421
+    client 2: n=  4373  eps=3  T=  90/round  sigma=3.096  delta=2.29e-04  declared radius=9.7408
+    client 3: n=  5619  eps=3  T= 110/round  sigma=2.861  delta=1.78e-04  declared radius=9.4461
+    client 4: n=  9502  eps=3  T= 190/round  sigma=2.285  delta=1.05e-04  declared radius=10.1130
+    client 5: n=  1551  eps=3  T=  35/round  sigma=4.570  delta=6.45e-04  declared radius=9.8201
+    client 6: n=  1643  eps=3  T=  35/round  sigma=4.590  delta=6.09e-04  declared radius=9.3142
+    client 7: n=  1297  eps=3  T=  30/round  sigma=4.863  delta=7.71e-04  declared radius=9.8984
+    client 8: n=  2900  eps=3  T=  60/round  sigma=3.672  delta=3.45e-04  declared radius=9.4727
+    client 9: n=  4606  eps=3  T=  90/round  sigma=3.105  delta=2.17e-04  declared radius=9.2734
+  round   1/20  client loss 1.2523  val macro-F1 0.0797  best 0.0797 (round 1)  patience 0/5  *new best  (84.7s) attacker share 0.22
+  round   2/20  client loss 1.2012  val macro-F1 0.0797  best 0.0797 (round 1)  patience 1/5  (82.4s) attacker share 0.22
+  round   3/20  client loss 1.2282  val macro-F1 0.0797  best 0.0797 (round 1)  patience 2/5  (80.3s) attacker share 0.22
+  round   4/20  client loss 1.2492  val macro-F1 0.0797  best 0.0797 (round 1)  patience 3/5  (77.3s) attacker share 0.22
+  round   5/20  client loss 1.2610  val macro-F1 0.0797  best 0.0797 (round 1)  patience 4/5  (76.7s) attacker share 0.22
+  round   6/20  client loss 1.2669  val macro-F1 0.0797  best 0.0797 (round 1)  patience 5/5  (76.6s) attacker share 0.22
+  early stop at round 6 (best round 1, val macro-F1 0.0797)
+      privacy: eps spent (max over clients) 1.530 after 6 rounds (target 3 for 20)
+      test macro-F1 0.0797  acc 0.6632  benign FPR 0.0000  detection 0.0000  best round 1/6  79.7s/round

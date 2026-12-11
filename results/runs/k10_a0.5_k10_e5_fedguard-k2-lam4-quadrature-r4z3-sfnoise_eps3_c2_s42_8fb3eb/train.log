@@ -1,0 +1,132 @@
+[run] k10_a0.5_k10_e5_fedguard-k2-lam4-quadrature-r4z3-sfnoise_eps3_c2_s42_8fb3eb  device=cuda  clients=10 alpha=0.5 local_epochs=5  aggregator=fedguard  client sizes=[1711, 10976, 8041, 6757, 2189, 3345, 1351, 4275, 5370, 1210]
+  DP-SGD: target eps=3.0 over 40 rounds, delta=1/N per client, C=2
+    client 0: n=  1711  eps=3  T=  35/round  sigma=6.445  delta=5.84e-04  declared radius=12.5435
+    client 1: n= 10976  eps=3  T= 215/round  sigma=2.988  delta=9.11e-05  declared radius=13.7921
+    client 2: n=  8041  eps=3  T= 160/round  sigma=3.379  delta=1.24e-04  declared radius=13.6676
+    client 3: n=  6757  eps=3  T= 135/round  sigma=3.633  delta=1.48e-04  declared radius=13.5519
+    client 4: n=  2189  eps=3  T=  45/round  sigma=5.781  delta=4.57e-04  declared radius=12.8101
+    client 5: n=  3345  eps=3  T=  70/round  sigma=4.785  delta=2.99e-04  declared radius=13.5020
+    client 6: n=  1351  eps=3  T=  30/round  sigma=6.836  delta=7.40e-04  declared radius=13.3569
+    client 7: n=  4275  eps=3  T=  85/round  sigma=4.414  delta=2.34e-04  declared radius=13.0138
+    client 8: n=  5370  eps=3  T= 105/round  sigma=4.043  delta=1.86e-04  declared radius=13.0402
+    client 9: n=  1210  eps=3  T=  25/round  sigma=7.422  delta=8.26e-04  declared radius=12.3083
+  [thermal] laptop too hot - waiting to cool down (16:36:39)
+  [thermal] resumed after 22s
+  round   1/40  client loss 1.1718  val macro-F1 0.0797  best 0.0797 (round 1)  patience 0/15  *new best  (37.1s, cooled 22s)  weights max 0.11 HRR 0.10
+  [thermal] laptop too hot - waiting to cool down (16:37:54)
+  [thermal] resumed after 26s
+  round   2/40  client loss 1.0988  val macro-F1 0.0797  best 0.0797 (round 1)  patience 1/15  (36.9s, cooled 26s)  weights max 0.10 HRR 0.00
+  round   3/40  client loss 1.1147  val macro-F1 0.0797  best 0.0797 (round 1)  patience 2/15  (37.1s)  weights max 0.11 HRR 0.10
+  [thermal] laptop too hot - waiting to cool down (16:39:18)
+  [thermal] resumed after 22s
+  round   4/40  client loss 1.1319  val macro-F1 0.0797  best 0.0797 (round 1)  patience 3/15  (37.0s, cooled 22s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (16:40:34)
+  [thermal] resumed after 26s
+  round   5/40  client loss 1.1278  val macro-F1 0.0792  best 0.0797 (round 1)  patience 4/15  (36.7s, cooled 26s)  weights max 0.10 HRR 0.00
+  round   6/40  client loss 1.1425  val macro-F1 0.0866  best 0.0866 (round 6)  patience 0/15  *new best  (36.1s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (16:41:57)
+  [thermal] resumed after 22s
+  round   7/40  client loss 1.1532  val macro-F1 0.1249  best 0.1249 (round 7)  patience 0/15  *new best  (37.0s, cooled 22s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (16:43:12)
+  [thermal] resumed after 28s
+  round   8/40  client loss 1.1480  val macro-F1 0.1259  best 0.1259 (round 8)  patience 0/15  *new best  (37.5s, cooled 28s)  weights max 0.10 HRR 0.00
+  round   9/40  client loss 1.1769  val macro-F1 0.1291  best 0.1291 (round 9)  patience 0/15  *new best  (37.6s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (16:44:38)
+  [thermal] resumed after 20s
+  [thermal] laptop too hot - waiting to cool down (16:45:25)
+  [thermal] resumed after 26s
+  round  10/40  client loss 1.1772  val macro-F1 0.1474  best 0.1474 (round 10)  patience 0/15  *new best  (38.3s, cooled 46s)  weights max 0.10 HRR 0.00
+  round  11/40  client loss 1.1832  val macro-F1 0.1500  best 0.1500 (round 11)  patience 0/15  *new best  (37.2s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (16:46:47)
+  [thermal] resumed after 24s
+  round  12/40  client loss 1.2018  val macro-F1 0.1351  best 0.1500 (round 11)  patience 1/15  (38.0s, cooled 24s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (16:48:07)
+  [thermal] resumed after 24s
+  round  13/40  client loss 1.1685  val macro-F1 0.1514  best 0.1514 (round 13)  patience 0/15  *new best  (37.2s, cooled 24s)  weights max 0.10 HRR 0.00
+  round  14/40  client loss 1.1822  val macro-F1 0.1229  best 0.1514 (round 13)  patience 1/15  (36.9s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (16:49:27)
+  [thermal] resumed after 24s
+  round  15/40  client loss 1.1680  val macro-F1 0.1449  best 0.1514 (round 13)  patience 2/15  (37.6s, cooled 24s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (16:50:46)
+  [thermal] resumed after 24s
+  round  16/40  client loss 1.1376  val macro-F1 0.1480  best 0.1514 (round 13)  patience 3/15  (36.2s, cooled 24s)  weights max 0.10 HRR 0.00
+  round  17/40  client loss 1.1293  val macro-F1 0.1463  best 0.1514 (round 13)  patience 4/15  (36.7s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (16:52:05)
+  [thermal] resumed after 26s
+  round  18/40  client loss 1.1255  val macro-F1 0.1654  best 0.1654 (round 18)  patience 0/15  *new best  (37.7s, cooled 26s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (16:53:03)
+  [thermal] resumed after 22s
+  round  19/40  client loss 1.1093  val macro-F1 0.1399  best 0.1654 (round 18)  patience 1/15  (37.3s, cooled 22s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (16:54:16)
+  [thermal] resumed after 28s
+  round  20/40  client loss 1.1038  val macro-F1 0.1393  best 0.1654 (round 18)  patience 2/15  (37.6s, cooled 28s)  weights max 0.10 HRR 0.00
+  round  21/40  client loss 1.1136  val macro-F1 0.1609  best 0.1654 (round 18)  patience 3/15  (35.9s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (16:55:43)
+  [thermal] resumed after 20s
+  round  22/40  client loss 1.1058  val macro-F1 0.1711  best 0.1711 (round 22)  patience 0/15  *new best  (36.8s, cooled 20s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (16:56:30)
+  [thermal] resumed after 12s
+  [thermal] laptop too hot - waiting to cool down (16:56:44)
+  [thermal] resumed after 0s
+  [thermal] laptop too hot - waiting to cool down (16:56:52)
+  [thermal] resumed after 0s
+  round  23/40  client loss 1.1186  val macro-F1 0.1676  best 0.1711 (round 22)  patience 1/15  (36.4s, cooled 12s)  weights max 0.10 HRR 0.00
+  PAUSED after round 23 (checkpoint saved; the run resumes from here)
+[run] k10_a0.5_k10_e5_fedguard-k2-lam4-quadrature-r4z3-sfnoise_eps3_c2_s42_8fb3eb  device=cuda  clients=10 alpha=0.5 local_epochs=5  aggregator=fedguard  client sizes=[1711, 10976, 8041, 6757, 2189, 3345, 1351, 4275, 5370, 1210]
+  DP-SGD: target eps=3.0 over 40 rounds, delta=1/N per client, C=2
+    client 0: n=  1711  eps=3  T=  35/round  sigma=6.445  delta=5.84e-04  declared radius=12.5435
+    client 1: n= 10976  eps=3  T= 215/round  sigma=2.988  delta=9.11e-05  declared radius=13.7921
+    client 2: n=  8041  eps=3  T= 160/round  sigma=3.379  delta=1.24e-04  declared radius=13.6676
+    client 3: n=  6757  eps=3  T= 135/round  sigma=3.633  delta=1.48e-04  declared radius=13.5519
+    client 4: n=  2189  eps=3  T=  45/round  sigma=5.781  delta=4.57e-04  declared radius=12.8101
+    client 5: n=  3345  eps=3  T=  70/round  sigma=4.785  delta=2.99e-04  declared radius=13.5020
+    client 6: n=  1351  eps=3  T=  30/round  sigma=6.836  delta=7.40e-04  declared radius=13.3569
+    client 7: n=  4275  eps=3  T=  85/round  sigma=4.414  delta=2.34e-04  declared radius=13.0138
+    client 8: n=  5370  eps=3  T= 105/round  sigma=4.043  delta=1.86e-04  declared radius=13.0402
+    client 9: n=  1210  eps=3  T=  25/round  sigma=7.422  delta=8.26e-04  declared radius=12.3083
+  resumed from checkpoint after round 23 (best 0.1711 at round 22)
+  [thermal] laptop too hot - waiting to cool down (16:57:35)
+  [thermal] resumed after 26s
+  round  24/40  client loss 1.1047  val macro-F1 0.1538  best 0.1711 (round 22)  patience 2/15  (37.8s, cooled 26s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (16:58:55)
+  [thermal] resumed after 26s
+  round  25/40  client loss 1.1029  val macro-F1 0.1755  best 0.1755 (round 25)  patience 0/15  *new best  (35.9s, cooled 26s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (17:00:16)
+  [thermal] resumed after 26s
+  round  26/40  client loss 1.1094  val macro-F1 0.1747  best 0.1755 (round 25)  patience 1/15  (36.0s, cooled 26s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (17:01:07)
+  [thermal] resumed after 28s
+  round  27/40  client loss 1.1124  val macro-F1 0.1684  best 0.1755 (round 25)  patience 2/15  (37.1s, cooled 28s)  weights max 0.10 HRR 0.00
+  round  28/40  client loss 1.0922  val macro-F1 0.1634  best 0.1755 (round 25)  patience 3/15  (36.0s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (17:02:34)
+  [thermal] resumed after 20s
+  round  29/40  client loss 1.0946  val macro-F1 0.1810  best 0.1810 (round 29)  patience 0/15  *new best  (35.9s, cooled 20s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (17:03:20)
+  [thermal] resumed after 28s
+  round  30/40  client loss 1.0868  val macro-F1 0.1506  best 0.1810 (round 29)  patience 1/15  (36.4s, cooled 28s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (17:04:41)
+  [thermal] resumed after 26s
+  round  31/40  client loss 1.0773  val macro-F1 0.1839  best 0.1839 (round 31)  patience 0/15  *new best  (36.7s, cooled 26s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (17:06:03)
+  [thermal] resumed after 26s
+  round  32/40  client loss 1.0872  val macro-F1 0.1707  best 0.1839 (round 31)  patience 1/15  (37.0s, cooled 26s)  weights max 0.10 HRR 0.00
+  round  33/40  client loss 1.0883  val macro-F1 0.1682  best 0.1839 (round 31)  patience 2/15  (36.1s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (17:07:23)
+  [thermal] resumed after 26s
+  round  34/40  client loss 1.0795  val macro-F1 0.1687  best 0.1839 (round 31)  patience 3/15  (35.8s, cooled 26s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (17:08:43)
+  [thermal] resumed after 26s
+  round  35/40  client loss 1.0577  val macro-F1 0.1825  best 0.1839 (round 31)  patience 4/15  (36.4s, cooled 26s)  weights max 0.10 HRR 0.00
+  round  36/40  client loss 1.0462  val macro-F1 0.1902  best 0.1902 (round 36)  patience 0/15  *new best  (36.6s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (17:10:04)
+  [thermal] resumed after 26s
+  round  37/40  client loss 1.0483  val macro-F1 0.1920  best 0.1920 (round 37)  patience 0/15  *new best  (36.9s, cooled 26s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (17:11:00)
+  [thermal] resumed after 22s
+  round  38/40  client loss 1.0418  val macro-F1 0.1978  best 0.1978 (round 38)  patience 0/15  *new best  (36.4s, cooled 22s)  weights max 0.10 HRR 0.00
+  [thermal] laptop too hot - waiting to cool down (17:12:16)
+  [thermal] resumed after 28s
+  round  39/40  client loss 1.0705  val macro-F1 0.2040  best 0.2040 (round 39)  patience 0/15  *new best  (36.1s, cooled 28s)  weights max 0.10 HRR 0.00
+  round  40/40  client loss 1.0514  val macro-F1 0.1969  best 0.2040 (round 39)  patience 1/15  (36.5s)  weights max 0.10 HRR 0.00
+      privacy: eps spent (max over clients) 3.000 after 40 rounds (target 3 for 40)
+      test macro-F1 0.2024  acc 0.7543  benign FPR 0.1811  detection 0.8860  best round 39/40  36.8s/round

@@ -1,0 +1,14 @@
+[run] b0_centralised_sel_cw_balanced_seed42  device=cuda  params=40,266  train=45,225 val=8,322 test=20,805
+  epoch   1/150  loss 2.2946  val macro-F1 0.1081  best 0.1081 (epoch 1)  patience 0/10  *new best  (4.3s)
+  epoch   2/150  loss 2.2496  val macro-F1 0.1072  best 0.1081 (epoch 1)  patience 1/10  (4.3s)
+  epoch   3/150  loss 2.1606  val macro-F1 0.1000  best 0.1081 (epoch 1)  patience 2/10  (4.2s)
+  epoch   4/150  loss 2.0632  val macro-F1 0.0606  best 0.1081 (epoch 1)  patience 3/10  (4.0s)
+  epoch   5/150  loss 2.0248  val macro-F1 0.0771  best 0.1081 (epoch 1)  patience 4/10  (5.7s)
+  epoch   6/150  loss 1.9841  val macro-F1 0.0952  best 0.1081 (epoch 1)  patience 5/10  (5.5s)
+  epoch   7/150  loss 1.9414  val macro-F1 0.0975  best 0.1081 (epoch 1)  patience 6/10  (4.1s)
+  epoch   8/150  loss 1.8856  val macro-F1 0.0607  best 0.1081 (epoch 1)  patience 7/10  (4.0s)
+  epoch   9/150  loss 1.8444  val macro-F1 0.0944  best 0.1081 (epoch 1)  patience 8/10  (4.3s)
+  epoch  10/150  loss 1.8023  val macro-F1 0.0768  best 0.1081 (epoch 1)  patience 9/10  (3.9s)
+  epoch  11/150  loss 1.7814  val macro-F1 0.1035  best 0.1081 (epoch 1)  patience 10/10  (4.3s)
+  early stop at epoch 11 (best epoch 1, val macro-F1 0.1081)
+      test macro-F1 0.1140  acc 0.4534  benign FPR 0.5212  detection 0.7460  best epoch 1  4.4s/epoch

@@ -1,0 +1,42 @@
+[run] k10_a100_k10_e5_autogm-lam4_s42_30df74  device=cuda  clients=10 alpha=100 local_epochs=5  aggregator=autogm  client sizes=[4671, 4547, 4149, 4884, 4216, 4225, 4632, 4598, 4416, 4887]
+  round   1/40  client loss 1.4524  val macro-F1 0.0797  best 0.0797 (round 1)  patience 0/15  *new best  (16.2s)  weights max 0.19 HRR 0.10
+  round   2/40  client loss 1.3019  val macro-F1 0.1153  best 0.1153 (round 2)  patience 0/15  *new best  (17.6s)  weights max 0.20 HRR 0.40
+  round   3/40  client loss 1.2564  val macro-F1 0.1154  best 0.1154 (round 3)  patience 0/15  *new best  (16.6s)  weights max 0.18 HRR 0.10
+  round   4/40  client loss 1.2207  val macro-F1 0.1262  best 0.1262 (round 4)  patience 0/15  *new best  (16.7s)  weights max 0.19 HRR 0.30
+  round   5/40  client loss 1.1829  val macro-F1 0.1444  best 0.1444 (round 5)  patience 0/15  *new best  (16.1s)  weights max 0.18 HRR 0.30
+  round   6/40  client loss 1.1130  val macro-F1 0.1930  best 0.1930 (round 6)  patience 0/15  *new best  (16.6s)  weights max 0.19 HRR 0.30
+  round   7/40  client loss 0.9624  val macro-F1 0.2167  best 0.2167 (round 7)  patience 0/15  *new best  (16.0s)  weights max 0.17 HRR 0.30
+  round   8/40  client loss 0.8225  val macro-F1 0.2237  best 0.2237 (round 8)  patience 0/15  *new best  (16.9s)  weights max 0.17 HRR 0.30
+  round   9/40  client loss 0.7393  val macro-F1 0.2295  best 0.2295 (round 9)  patience 0/15  *new best  (16.4s)  weights max 0.18 HRR 0.20
+  round  10/40  client loss 0.7269  val macro-F1 0.2334  best 0.2334 (round 10)  patience 0/15  *new best  (16.2s)  weights max 0.20 HRR 0.40
+  round  11/40  client loss 0.6719  val macro-F1 0.2356  best 0.2356 (round 11)  patience 0/15  *new best  (16.8s)  weights max 0.20 HRR 0.40
+  round  12/40  client loss 0.6344  val macro-F1 0.2588  best 0.2588 (round 12)  patience 0/15  *new best  (16.3s)  weights max 0.17 HRR 0.20
+  round  13/40  client loss 0.6369  val macro-F1 0.2829  best 0.2829 (round 13)  patience 0/15  *new best  (17.0s)  weights max 0.19 HRR 0.30
+  round  14/40  client loss 0.6153  val macro-F1 0.2765  best 0.2829 (round 13)  patience 1/15  (16.3s)  weights max 0.20 HRR 0.20
+  round  15/40  client loss 0.6083  val macro-F1 0.2790  best 0.2829 (round 13)  patience 2/15  (16.3s)  weights max 0.17 HRR 0.20
+  round  16/40  client loss 0.5911  val macro-F1 0.2837  best 0.2837 (round 16)  patience 0/15  *new best  (16.1s)  weights max 0.17 HRR 0.30
+  round  17/40  client loss 0.5726  val macro-F1 0.2849  best 0.2849 (round 17)  patience 0/15  *new best  (18.2s)  weights max 0.19 HRR 0.20
+  round  18/40  client loss 0.5738  val macro-F1 0.2815  best 0.2849 (round 17)  patience 1/15  (17.0s)  weights max 0.17 HRR 0.30
+  round  19/40  client loss 0.5955  val macro-F1 0.2986  best 0.2986 (round 19)  patience 0/15  *new best  (16.2s)  weights max 0.19 HRR 0.30
+  round  20/40  client loss 0.5470  val macro-F1 0.3017  best 0.3017 (round 20)  patience 0/15  *new best  (16.1s)  weights max 0.16 HRR 0.20
+  round  21/40  client loss 0.5494  val macro-F1 0.3022  best 0.3022 (round 21)  patience 0/15  *new best  (17.4s)  weights max 0.19 HRR 0.40
+  round  22/40  client loss 0.5351  val macro-F1 0.3087  best 0.3087 (round 22)  patience 0/15  *new best  (17.1s)  weights max 0.16 HRR 0.30
+  round  23/40  client loss 0.5267  val macro-F1 0.3204  best 0.3204 (round 23)  patience 0/15  *new best  (17.6s)  weights max 0.14 HRR 0.10
+  round  24/40  client loss 0.5388  val macro-F1 0.3246  best 0.3246 (round 24)  patience 0/15  *new best  (17.3s)  weights max 0.16 HRR 0.30
+  round  25/40  client loss 0.5676  val macro-F1 0.3436  best 0.3436 (round 25)  patience 0/15  *new best  (16.7s)  weights max 0.19 HRR 0.40
+  round  26/40  client loss 0.5152  val macro-F1 0.3366  best 0.3436 (round 25)  patience 1/15  (16.3s)  weights max 0.14 HRR 0.10
+  round  27/40  client loss 0.5271  val macro-F1 0.3368  best 0.3436 (round 25)  patience 2/15  (16.4s)  weights max 0.17 HRR 0.30
+  round  28/40  client loss 0.5016  val macro-F1 0.3406  best 0.3436 (round 25)  patience 3/15  (17.5s)  weights max 0.17 HRR 0.20
+  round  29/40  client loss 0.5042  val macro-F1 0.3434  best 0.3436 (round 25)  patience 4/15  (17.0s)  weights max 0.17 HRR 0.30
+  round  30/40  client loss 0.5112  val macro-F1 0.3396  best 0.3436 (round 25)  patience 5/15  (17.2s)  weights max 0.14 HRR 0.10
+  round  31/40  client loss 0.5025  val macro-F1 0.3403  best 0.3436 (round 25)  patience 6/15  (16.1s)  weights max 0.18 HRR 0.40
+  round  32/40  client loss 0.4913  val macro-F1 0.3826  best 0.3826 (round 32)  patience 0/15  *new best  (17.2s)  weights max 0.16 HRR 0.30
+  round  33/40  client loss 0.4859  val macro-F1 0.3852  best 0.3852 (round 33)  patience 0/15  *new best  (16.4s)  weights max 0.15 HRR 0.30
+  round  34/40  client loss 0.4811  val macro-F1 0.4281  best 0.4281 (round 34)  patience 0/15  *new best  (16.7s)  weights max 0.17 HRR 0.20
+  round  35/40  client loss 0.4762  val macro-F1 0.4025  best 0.4281 (round 34)  patience 1/15  (16.8s)  weights max 0.16 HRR 0.20
+  round  36/40  client loss 0.4868  val macro-F1 0.4407  best 0.4407 (round 36)  patience 0/15  *new best  (16.9s)  weights max 0.17 HRR 0.20
+  round  37/40  client loss 0.4680  val macro-F1 0.4355  best 0.4407 (round 36)  patience 1/15  (17.1s)  weights max 0.15 HRR 0.10
+  round  38/40  client loss 0.4693  val macro-F1 0.4416  best 0.4416 (round 38)  patience 0/15  *new best  (17.6s)  weights max 0.16 HRR 0.10
+  round  39/40  client loss 0.4775  val macro-F1 0.4471  best 0.4471 (round 39)  patience 0/15  *new best  (16.6s)  weights max 0.16 HRR 0.20
+  round  40/40  client loss 0.4737  val macro-F1 0.4595  best 0.4595 (round 40)  patience 0/15  *new best  (16.7s)  weights max 0.16 HRR 0.20
+      test macro-F1 0.4476  acc 0.8757  benign FPR 0.0822  detection 0.9559  best round 40/40  16.8s/round

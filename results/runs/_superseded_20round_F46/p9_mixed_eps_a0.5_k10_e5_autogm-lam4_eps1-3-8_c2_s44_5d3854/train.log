@@ -1,0 +1,34 @@
+[run] p9_mixed_eps_a0.5_k10_e5_autogm-lam4_eps1-3-8_c2_s44_5d3854  device=cuda  clients=10 alpha=0.5 local_epochs=5  aggregator=autogm  client sizes=[9753, 3981, 4373, 5619, 9502, 1551, 1643, 1297, 2900, 4606]
+  DP-SGD: target eps=[1.0, 3.0, 8.0] over 20 rounds, delta=1/N per client, C=2
+    client 0: n=  9753  eps=1  T= 195/round  sigma=5.703  delta=1.03e-04  declared radius=25.5693
+    client 1: n=  3981  eps=3  T=  80/round  sigma=3.262  delta=2.51e-04  declared radius=9.4421
+    client 2: n=  4373  eps=8  T=  90/round  sigma=1.508  delta=2.29e-04  declared radius=4.7436
+    client 3: n=  5619  eps=1  T= 110/round  sigma=7.266  delta=1.78e-04  declared radius=23.9860
+    client 4: n=  9502  eps=3  T= 190/round  sigma=2.285  delta=1.05e-04  declared radius=10.1130
+    client 5: n=  1551  eps=8  T=  35/round  sigma=2.153  delta=6.45e-04  declared radius=4.6268
+    client 6: n=  1643  eps=1  T=  35/round  sigma=11.562  delta=6.09e-04  declared radius=23.4638
+    client 7: n=  1297  eps=3  T=  30/round  sigma=4.863  delta=7.71e-04  declared radius=9.8984
+    client 8: n=  2900  eps=8  T=  60/round  sigma=1.753  delta=3.45e-04  declared radius=4.5222
+    client 9: n=  4606  eps=1  T=  90/round  sigma=7.891  delta=2.17e-04  declared radius=23.5625
+  round   1/20  client loss 1.2630  val macro-F1 0.0797  best 0.0797 (round 1)  patience 0/5  *new best  (40.3s)  weights max 0.25 HRR 0.40
+  round   2/20  client loss 1.2154  val macro-F1 0.0883  best 0.0883 (round 2)  patience 0/5  *new best  (40.5s)  weights max 0.24 HRR 0.40
+  round   3/20  client loss 1.2176  val macro-F1 0.0875  best 0.0883 (round 2)  patience 1/5  (40.7s)  weights max 0.24 HRR 0.40
+  round   4/20  client loss 1.2306  val macro-F1 0.0947  best 0.0947 (round 4)  patience 0/5  *new best  (40.6s)  weights max 0.24 HRR 0.40
+  round   5/20  client loss 1.2414  val macro-F1 0.0952  best 0.0952 (round 5)  patience 0/5  *new best  (40.3s)  weights max 0.24 HRR 0.40
+  round   6/20  client loss 1.2530  val macro-F1 0.0956  best 0.0956 (round 6)  patience 0/5  *new best  (40.3s)  weights max 0.24 HRR 0.40
+  round   7/20  client loss 1.2697  val macro-F1 0.0911  best 0.0956 (round 6)  patience 1/5  (40.6s)  weights max 0.24 HRR 0.40
+  round   8/20  client loss 1.2631  val macro-F1 0.0949  best 0.0956 (round 6)  patience 2/5  (40.5s)  weights max 0.24 HRR 0.40
+  round   9/20  client loss 1.2810  val macro-F1 0.0958  best 0.0958 (round 9)  patience 0/5  *new best  (40.3s)  weights max 0.24 HRR 0.40
+  round  10/20  client loss 1.2717  val macro-F1 0.0961  best 0.0961 (round 10)  patience 0/5  *new best  (40.3s)  weights max 0.24 HRR 0.40
+  round  11/20  client loss 1.2804  val macro-F1 0.1032  best 0.1032 (round 11)  patience 0/5  *new best  (40.4s)  weights max 0.24 HRR 0.40
+  round  12/20  client loss 1.2621  val macro-F1 0.1118  best 0.1118 (round 12)  patience 0/5  *new best  (40.6s)  weights max 0.24 HRR 0.40
+  round  13/20  client loss 1.2800  val macro-F1 0.1211  best 0.1211 (round 13)  patience 0/5  *new best  (40.5s)  weights max 0.24 HRR 0.40
+  round  14/20  client loss 1.3055  val macro-F1 0.1233  best 0.1233 (round 14)  patience 0/5  *new best  (40.5s)  weights max 0.24 HRR 0.40
+  round  15/20  client loss 1.2876  val macro-F1 0.1187  best 0.1233 (round 14)  patience 1/5  (40.6s)  weights max 0.24 HRR 0.40
+  round  16/20  client loss 1.2880  val macro-F1 0.1166  best 0.1233 (round 14)  patience 2/5  (40.3s)  weights max 0.24 HRR 0.40
+  round  17/20  client loss 1.2907  val macro-F1 0.1124  best 0.1233 (round 14)  patience 3/5  (40.5s)  weights max 0.24 HRR 0.40
+  round  18/20  client loss 1.3019  val macro-F1 0.1186  best 0.1233 (round 14)  patience 4/5  (40.5s)  weights max 0.24 HRR 0.40
+  round  19/20  client loss 1.2753  val macro-F1 0.1151  best 0.1233 (round 14)  patience 5/5  (40.3s)  weights max 0.24 HRR 0.40
+  early stop at round 19 (best round 14, val macro-F1 0.1233)
+      privacy: eps spent (max over clients) 7.754 after 19 rounds (target 8 for 20)
+      test macro-F1 0.1235  acc 0.6570  benign FPR 0.0807  detection 0.3102  best round 14/19  40.4s/round
