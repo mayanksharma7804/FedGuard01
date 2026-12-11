@@ -20,3 +20,10 @@ results/demo_*/
 
 # run exports for moving results between machines (scripts/export_runs.py)
 results/exports/
+
+# IJPE manuscript: its text (content.py), figures and build output stay off GitHub while the paper is under
+# review (the final files are copied to the parent folder). paper/tools/ is shared.
+paper/ijpe/
+
+# local design-tool state (Hallmark)
+.hallmark/
