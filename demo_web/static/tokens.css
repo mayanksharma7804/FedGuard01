@@ -1,0 +1,72 @@
+:root {
+  color-scheme: dark;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
+  --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(72% 0.15 27); --color-success: oklch(76% 0.13 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: oklch(17% 0.008 250); --color-paper-2: oklch(21% 0.009 250); --color-paper-3: oklch(13.5% 0.007 250);
+  --color-ink: oklch(95% 0.005 250); --color-ink-2: oklch(83% 0.008 250); --color-muted: oklch(71% 0.01 250);
+  --color-rule: oklch(31% 0.01 250); --color-rule-2: oklch(42% 0.012 250);
+  --color-accent: oklch(82% 0.15 80); --color-accent-ink: oklch(18% 0.04 75); --color-accent-soft: oklch(29% 0.05 80); --color-focus: oklch(82% 0.15 80);
+  --color-cool: oklch(77% 0.12 245); --color-cool-soft: oklch(29% 0.05 245);
+  --color-ok: oklch(76% 0.15 150); --color-ok-soft: oklch(24.5% 0.03 150); --color-bad: oklch(70% 0.17 25); --color-bad-soft: oklch(24.5% 0.035 25);
+  --font-display: "Host Grotesk", ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-display);
+  --font-outlier: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --radius-card: 10px; --radius-pill: 6px; --rule-hair: 1px;
+  --shadow-card: none;
+  --tracking-display: -0.03em; --display-weight: 500;
+}
+
+/* Local fonts (SIL Open Font License, files in ./fonts), so the page looks the same offline on a projector. */
+@font-face { font-family: "Host Grotesk"; font-style: normal; font-weight: 400 500; font-display: swap; src: url("./fonts/host-grotesk-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Host Grotesk"; font-style: normal; font-weight: 400 500; font-display: swap; src: url("./fonts/host-grotesk-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Atkinson Hyperlegible Mono"; font-style: normal; font-weight: 400 500; font-display: swap; src: url("./fonts/atkinson-mono-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Atkinson Hyperlegible Mono"; font-style: normal; font-weight: 400 500; font-display: swap; src: url("./fonts/atkinson-mono-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* Page-level type steps and chart series (graphite, the theme's own dark colourway).
+   Series: attacker red and hospital blue as in scripts/demo_dashboard.py, validated with the dataviz
+   palette checker (CVD and contrast) against paper-2 in both modes; others are a context grey. */
+:root {
+  --text-h1: var(--text-3xl); --text-h2: var(--text-xl); --text-h3: var(--text-lg);
+  --text-reading: 3.25rem; --text-reading-s: 2.25rem;
+  --bar-height: 64px;
+  --series-attacker: oklch(66% 0.17 25); --series-hospital: oklch(66% 0.12 245); --series-other: oklch(53% 0.012 250);
+  --series-fedguard: var(--color-ink); --series-autogm: oklch(64% 0.01 250); --series-fedavg: oklch(46% 0.01 250);
+  --cell-reject: oklch(30% 0.06 25); --cell-keep: oklch(25% 0.012 250);
+  --color-plate: oklch(97% 0.004 85);
+}
+
+/* Paper, the theme's light colourway (Console "paper" dial), re-derived token by token; the hue never moves. */
+[data-mode="light"] {
+  color-scheme: light;
+  --color-paper: oklch(97.5% 0.006 85); --color-paper-2: oklch(99.3% 0.003 85); --color-paper-3: oklch(94.5% 0.008 85);
+  --color-ink: oklch(19% 0.01 60); --color-ink-2: oklch(31% 0.01 60); --color-muted: oklch(45% 0.012 60);
+  --color-rule: oklch(88% 0.008 70); --color-rule-2: oklch(74% 0.01 70);
+  --color-accent: oklch(80% 0.15 80); --color-accent-ink: oklch(20% 0.04 75); --color-accent-soft: oklch(93% 0.05 82); --color-focus: oklch(52% 0.14 70);
+  --color-cool: oklch(50% 0.14 250); --color-cool-soft: oklch(93.5% 0.03 250);
+  --color-ok: oklch(46% 0.12 150); --color-ok-soft: oklch(94% 0.035 150); --color-bad: oklch(50% 0.18 27); --color-bad-soft: oklch(94% 0.03 25);
+  --color-error: oklch(50% 0.18 27); --color-success: oklch(46% 0.12 150);
+  --series-attacker: oklch(55% 0.19 27); --series-hospital: oklch(52% 0.15 250); --series-other: oklch(66% 0.012 250);
+  --series-fedguard: var(--color-ink); --series-autogm: oklch(58% 0.01 250); --series-fedavg: oklch(78% 0.01 250);
+  --cell-reject: oklch(91% 0.045 25); --cell-keep: oklch(96% 0.006 85);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-mode]) {
+    color-scheme: light;
+    --color-paper: oklch(97.5% 0.006 85); --color-paper-2: oklch(99.3% 0.003 85); --color-paper-3: oklch(94.5% 0.008 85);
+    --color-ink: oklch(19% 0.01 60); --color-ink-2: oklch(31% 0.01 60); --color-muted: oklch(45% 0.012 60);
+    --color-rule: oklch(88% 0.008 70); --color-rule-2: oklch(74% 0.01 70);
+    --color-accent: oklch(80% 0.15 80); --color-accent-ink: oklch(20% 0.04 75); --color-accent-soft: oklch(93% 0.05 82); --color-focus: oklch(52% 0.14 70);
+    --color-cool: oklch(50% 0.14 250); --color-cool-soft: oklch(93.5% 0.03 250);
+    --color-ok: oklch(46% 0.12 150); --color-ok-soft: oklch(94% 0.035 150); --color-bad: oklch(50% 0.18 27); --color-bad-soft: oklch(94% 0.03 25);
+    --color-error: oklch(50% 0.18 27); --color-success: oklch(46% 0.12 150);
+    --series-attacker: oklch(55% 0.19 27); --series-hospital: oklch(52% 0.15 250); --series-other: oklch(66% 0.012 250);
+    --series-fedguard: var(--color-ink); --series-autogm: oklch(58% 0.01 250); --series-fedavg: oklch(78% 0.01 250);
+    --cell-reject: oklch(91% 0.045 25); --cell-keep: oklch(96% 0.006 85);
+  }
+}
+[data-mode="dark"] { color-scheme: dark; }

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FedGuard: live demo, replays and results</title>
+<meta name="description" content="Run the FedGuard Flower demo live, replay recorded experiments and read the results straight from the project’s files.">
+<script>
+  // Apply the saved light/dark choice before the first paint, so the page never flashes the wrong mode.
+  (function () { try { var m = localStorage.getItem("fg-mode"); if (m === "light" || m === "dark") document.documentElement.dataset.mode = m; } catch (e) {} document.documentElement.classList.add("js"); })();
+</script>
+<link rel="icon" href="data:,">
+<link rel="preload" href="/static/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/app.css">
+<script type="module" src="/static/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="bar">
+  <div class="container bar__inner">
+    <a class="wordmark" href="#live" aria-label="FedGuard demo, start page">FedGuard</a>
+    <nav class="tabs" aria-label="Views">
+      <a class="tab" href="#live" data-view="live">Live demo</a>
+      <a class="tab" href="#replay" data-view="replay">Replay</a>
+      <a class="tab" href="#results" data-view="results">Results</a>
+      <a class="tab" href="#story" data-view="story">How it works</a>
+    </nav>
+    <div class="bar__end">
+      <p class="sys" id="sys-line" aria-live="polite">Checking the laptop</p>
+      <button type="button" class="btn btn--quiet mode-switch" id="mode-switch">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path class="mode-switch__icon" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm0 1.5v10a5 5 0 0 1 0-10Z"/></svg>
+        <span id="mode-label">Light mode</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================================================== LIVE -->
+<section class="view" id="view-live" data-view="live" aria-labelledby="live-title">
+  <div class="container">
+    <div class="intro">
+      <div class="intro__text">
+        <h1 id="live-title">Who does the server trust?</h1>
+        <p class="lead">Five organisations train one intrusion detector over Flower. One of them attacks; another is a hospital that uses the strongest privacy setting.</p>
+        <p class="intro__how">The same run happens twice: first with AutoGM, then with FedGuard. Watch the hospital’s line.</p>
+      </div>
+      <div class="control" id="live-control">
+        <div class="control__actions">
+          <button type="button" class="btn btn--primary" id="live-start">Start the live demo</button>
+          <button type="button" class="btn" id="live-stop" disabled>Stop</button>
+        </div>
+        <p class="control__note" id="live-start-note">Runs AutoGM, then FedGuard. One run at a time.</p>
+        <p class="msg msg--error" id="live-error" role="alert" hidden></p>
+        <ul class="checks" id="live-checks" aria-label="Checks before a live run">
+          <li data-check="training"><span class="checks__label">Training jobs</span><span class="checks__value">Checking</span></li>
+          <li data-check="flower"><span class="checks__label">Flower processes</span><span class="checks__value">Checking</span></li>
+          <li data-check="memory"><span class="checks__label">Free memory</span><span class="checks__value">Checking</span></li>
+          <li data-check="power"><span class="checks__label">Power</span><span class="checks__value">Checking</span></li>
+          <li data-check="gpu"><span class="checks__label">GPU memory in use</span><span class="checks__value">Checking</span></li>
+          <li data-check="temp"><span class="checks__label">Temperature</span><span class="checks__value">Checking</span></li>
+        </ul>
+        <details class="cmd">
+          <summary>The command it runs</summary>
+          <code id="live-command">powershell -ExecutionPolicy Bypass -File scripts\windows\demo_flower.ps1 -Aggregator autogm -NoDashboard</code>
+          <code>powershell -ExecutionPolicy Bypass -File scripts\windows\demo_flower.ps1 -Aggregator fedguard -NoDashboard</code>
+        </details>
+      </div>
+    </div>
+
+    <div class="banner" id="live-banner" data-kind="idle">
+      <p class="banner__kind" id="live-banner-kind">No live run yet</p>
+      <p class="banner__text" id="live-banner-text">Press Start to train both servers live, or open Replay to watch a recorded run.</p>
+    </div>
+
+    <div class="who" id="live-who" aria-label="The organisations in this run"></div>
+    <div class="duel" id="live-duel"></div>
+
+    <section class="logbox" aria-labelledby="log-title">
+      <div class="logbox__head">
+        <h2 id="log-title">Training output</h2>
+        <div class="seg" role="group" aria-label="Show the output of">
+          <button type="button" class="seg__btn" data-log="autogm" aria-pressed="true">AutoGM</button>
+          <button type="button" class="seg__btn" data-log="fedguard" aria-pressed="false">FedGuard</button>
+        </div>
+        <button type="button" class="btn btn--quiet" id="log-follow" hidden>Jump to the latest line</button>
+      </div>
+      <pre class="log" id="log" role="log" aria-live="off" tabindex="0">The real output of the demo script appears here while it runs.</pre>
+      <p class="logbox__note" id="log-note">Flower prints each server message twice (plain and with a time); it is shown once here. The full output is saved in demo_web/live_runs/.</p>
+    </section>
+
+    <section class="summary" id="live-summary" hidden aria-labelledby="live-summary-title"></section>
+  </div>
+</section>
+
+<!-- ============================================================== REPLAY -->
+<section class="view" id="view-replay" data-view="replay" aria-labelledby="replay-title">
+  <div class="container">
+    <div class="intro">
+      <div class="intro__text">
+        <h1 id="replay-title">Replay a finished experiment</h1>
+        <p class="lead">The logged trust weights of a real AutoGM run and the FedGuard run that matches it: same data split, seed, privacy and attack.</p>
+      </div>
+      <div class="control" id="replay-control">
+        <label class="field">
+          <span class="field__label">Run pair</span>
+          <select id="replay-pair" class="select"><option>Loading the run list</option></select>
+        </label>
+        <div class="player" role="group" aria-label="Playback">
+          <button type="button" class="btn btn--primary" id="replay-play">Play</button>
+          <button type="button" class="btn btn--icon" id="replay-prev" aria-label="One round back"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M10.5 3 5.5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <button type="button" class="btn btn--icon" id="replay-next" aria-label="One round forward"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="m5.5 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <label class="field field--inline">
+            <span class="field__label">Speed</span>
+            <select id="replay-speed" class="select select--small">
+              <option value="0.5">Slow</option>
+              <option value="1" selected>Normal</option>
+              <option value="2">Fast</option>
+              <option value="4">Very fast</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span class="field__label" id="replay-round-label">Round</span>
+          <input type="range" id="replay-round" class="range" min="1" max="1" value="1" aria-labelledby="replay-round-label">
+        </label>
+        <p class="msg msg--error" id="replay-error" role="alert" hidden></p>
+      </div>
+    </div>
+
+    <div class="banner" id="replay-banner" data-kind="replay">
+      <p class="banner__kind">Replay of a real run</p>
+      <p class="banner__text" id="replay-banner-text">Nothing is being trained: the page plays back numbers the runs logged.</p>
+    </div>
+
+    <div class="who" id="replay-who" aria-label="The organisations in this run"></div>
+    <div class="duel" id="replay-duel"></div>
+    <section class="summary" id="replay-summary" hidden aria-labelledby="replay-summary-title"></section>
+    <section class="note-block" id="replay-models" aria-labelledby="models-title">
+      <h2 id="models-title">Is a trained model saved?</h2>
+      <p id="models-text">Checking the run folders.</p>
+    </section>
+  </div>
+</section>
+
+<!-- ============================================================== RESULTS -->
+<section class="view" id="view-results" data-view="results" aria-labelledby="results-title">
+  <div class="container">
+    <div class="intro intro--wide">
+      <div class="intro__text">
+        <h1 id="results-title">The results, read from the files</h1>
+        <p class="lead">Every number below is parsed from results/ when this page loads. Each block names the file it came from and the finding it supports.</p>
+      </div>
+    </div>
+    <nav class="jump" aria-label="Result blocks" id="results-jump"></nav>
+    <div id="results-body"><p class="loading">Reading the result tables.</p></div>
+  </div>
+</section>
+
+<!-- ============================================================== STORY -->
+<section class="view" id="view-story" data-view="story" aria-labelledby="story-title">
+  <div class="container">
+    <div class="intro intro--wide">
+      <div class="intro__text">
+        <h1 id="story-title">Privacy noise looks like an attack</h1>
+        <p class="lead">FedGuard lets organisations keep their data private and still stop poisoned updates, without punishing the ones that protect privacy most.</p>
+      </div>
+    </div>
+
+    <div class="story">
+      <article class="story__step">
+        <h2>The problem</h2>
+        <p>In federated learning each organisation trains on its own data and sends only a model update. Two defences are standard. Differential privacy (DP-SGD) adds calibrated noise to every update, so no record can be recovered from it. A poisoning defence such as AutoGM trusts the updates that sit close to the crowd and down-weights the rest, so a poisoned update cannot steer the model.</p>
+        <p>The two fight each other. An organisation with strong privacy sends a noisier update, which lands far from the crowd, and AutoGM treats it as an attacker.</p>
+        <p class="story__evidence" id="story-problem-evidence"></p>
+      </article>
+      <article class="story__step">
+        <h2>The idea</h2>
+        <ol class="steps-list">
+          <li><strong>Declare.</strong> Each client sends its DP settings with its update: noise multiplier σ, clip C, batch size B, local steps T and learning rate.</li>
+          <li><strong>Predict.</strong> The server computes how long that noise must be: <span class="formula">r = lr × σ × C × √(T × d) / B</span>, with d the number of model parameters.</li>
+          <li><strong>Forgive.</strong> Noise in high dimensions is almost exactly that long and almost at a right angle to the real update, so the server removes it by Pythagoras: residual = √(distance² − r²).</li>
+          <li><strong>Judge.</strong> Only the residual, the part privacy noise cannot explain, is compared with the other clients, as AutoGM would.</li>
+        </ol>
+        <p class="story__evidence" id="story-idea-evidence"></p>
+      </article>
+      <article class="story__step">
+        <h2>The live demo</h2>
+        <p>Five organisations run as real Flower SuperNodes on this laptop, with one SuperLink as the server. Client 0 is the attacker: it sends random noise instead of an update. Client 1 is the hospital, with the strongest privacy. AutoGM runs first, then FedGuard, on the same data.</p>
+        <div id="story-setup"></div>
+      </article>
+      <article class="story__step">
+        <h2>What the demo shows, and what it does not</h2>
+        <p id="story-honest">Reading the recorded demo files.</p>
+        <p>Ten rounds under DP are about trust, not accuracy: under DP the model first predicts only benign traffic for several rounds before it learns (Findings F46). The accuracy results come from the 40-round experiments on the Results page.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<noscript><div class="container"><p class="msg msg--error">This page reads the project’s result files with JavaScript. Turn JavaScript on to see the demo, the replays and the numbers.</p></div></noscript>
+</main>
+
+<footer class="foot">
+  <div class="container foot__inner">
+    <p>FedGuard, B.Tech CSE final-year project, AKGEC. Data: NF-UNSW-NB15-v2 after leakage control.</p>
+    <p>This page only runs scripts/windows/demo_flower.ps1 and reads results/, configs/ and Findings.md. Source: demo_web/.</p>
+  </div>
+</footer>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+</body>
+</html>
